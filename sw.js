@@ -30,6 +30,11 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
+  // kurs mata uang: jangan lewat cache SW — halaman menyimpan kurs sendiri (offline) & butuh data terbaru saat online
+  if (url.pathname.includes('/currency-api') || url.hostname.includes('currency-api')) {
+    return;
+  }
+
   // HTML / navigasi (index.html) → NETWORK-FIRST: online = kode terbaru, offline = pakai cache
   if (req.mode === 'navigate' || req.destination === 'document') {
     event.respondWith(
