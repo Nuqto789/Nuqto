@@ -915,6 +915,47 @@
   .amm-conj .aa{ flex:0 0 32%; text-align:right; font-size:20px; }
   .amm-conj .b{ flex:1; font-size:13px; font-style:italic; color:var(--ink-2); text-align:left; }
 
+  /* ---- riwayat laporan darurat (admin) ---- */
+  .sosl-map{ height:38vh; min-height:220px; flex-shrink:0; background:#ECEAE4; }
+  .sosl-note{ font-size:12px; color:var(--muted); line-height:1.5; margin-bottom:12px; }
+  .sosl-item{ background:#fff; border:1px solid var(--line); border-radius:16px; padding:13px 14px; margin-bottom:10px; }
+  .sosl-item.sel{ border-color:#DC2626; box-shadow:0 0 0 3px rgba(220,38,38,.10); }
+  .sosl-top{ display:flex; align-items:center; gap:10px; }
+  .sosl-num{ width:28px; height:28px; border-radius:50%; background:#DC2626; color:#fff; font-size:12.5px; font-weight:800; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .sosl-name{ flex:1; min-width:0; font-size:15px; font-weight:800; color:var(--ink); }
+  .sosl-name small{ display:block; font-size:11.5px; font-weight:600; color:var(--muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .sosl-meta{ font-size:12px; color:var(--ink-2); margin-top:8px; line-height:1.55; }
+  .sosl-meta span{ color:var(--muted); }
+  .sosl-acts{ display:flex; gap:8px; margin-top:10px; }
+  .sosl-acts button{ flex:1; height:38px; border-radius:10px; font-family:inherit; font-size:13px; font-weight:700; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:6px; }
+  .sosl-acts .a{ background:#fff; border:1px solid var(--line); color:var(--ink); }
+  .sosl-acts .g{ background:#1A73E8; border:none; color:#fff; }
+  .sosl-del{ background:none; border:none; color:var(--muted); font-size:12px; padding:6px 0 0; cursor:pointer; font-family:inherit; }
+  .sosl-pin{ width:30px; height:30px; border-radius:50% 50% 50% 0; transform:rotate(-45deg); background:#DC2626; border:3px solid #fff; box-shadow:0 3px 10px rgba(0,0,0,.3); display:flex; align-items:center; justify-content:center; cursor:pointer; }
+  .sosl-pin span{ transform:rotate(45deg); color:#fff; font-size:12px; font-weight:800; font-family:'Plus Jakarta Sans',sans-serif; }
+
+  /* ---- iklan siaran (admin) ---- */
+  .si-intro{ font-size:13px; color:var(--muted); line-height:1.5; margin-bottom:12px; }
+  .si-new{ width:100%; height:48px; border:1.5px dashed rgba(23,80,56,.35); border-radius:14px; background:rgba(23,80,56,.05); color:var(--maqom); font-family:inherit; font-size:14.5px; font-weight:800; display:flex; align-items:center; justify-content:center; gap:8px; cursor:pointer; margin-bottom:14px; }
+  .si-card{ background:#fff; border:1px solid var(--line); border-radius:16px; padding:14px; margin-bottom:12px; cursor:pointer; }
+  .si-card.off{ opacity:.55; }
+  .si-card .t{ font-size:15px; font-weight:800; color:var(--ink); }
+  .si-card .b{ font-size:13px; color:var(--ink-2); margin-top:3px; line-height:1.45; }
+  .si-card .w{ display:inline-flex; align-items:center; gap:6px; margin-top:9px; font-size:12px; font-weight:700; color:var(--maqom); background:var(--soft-green); padding:5px 10px; border-radius:999px; }
+  .si-card .r{ font-size:11px; color:var(--muted); margin-top:7px; }
+  .si-chips{ display:flex; gap:6px; flex-wrap:wrap; }
+  .si-chips button{ border:1px solid var(--line); background:#fff; color:var(--ink); padding:8px 12px; border-radius:999px; font-family:inherit; font-size:13px; font-weight:700; cursor:pointer; }
+  .si-chips button.on{ background:var(--maqom); border-color:var(--maqom); color:#fff; }
+  .si-days button{ flex:1; min-width:0; padding:8px 0; }
+  .si-box{ margin-top:10px; }
+  .si-row{ display:flex; gap:8px; }
+  .si-row > *{ flex:1; min-width:0; }
+  .si-hint{ font-size:12px; color:var(--muted); margin-top:6px; }
+  .si-active{ display:flex; align-items:center; gap:8px; margin:16px 0 4px; font-size:14px; font-weight:700; color:var(--ink); }
+  .si-active input{ width:18px; height:18px; accent-color:var(--maqom); }
+  .si-test{ width:100%; height:46px; margin-top:12px; border:1.5px solid var(--gold); border-radius:12px; background:#FFFBF0; color:#8C6A22; font-family:inherit; font-size:14px; font-weight:800; display:flex; align-items:center; justify-content:center; gap:8px; cursor:pointer; }
+  .si-del{ width:100%; margin-top:12px; background:none; border:none; color:#DC2626; font-family:inherit; font-size:14px; font-weight:700; padding:10px; cursor:pointer; }
+
   /* ---- jadwal sholat: gaya B (hijau-emas malam) ---- */
   #page-sholat{ background-color:#0B2B1F; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cg fill='none' stroke='%23D9B25F' stroke-opacity='.08'%3E%3Crect x='16' y='16' width='28' height='28'/%3E%3Crect x='16' y='16' width='28' height='28' transform='rotate(45 30 30)'/%3E%3C/g%3E%3C/svg%3E"); color:#fff; }
   #page-sholat .overlay-header{ border-bottom:none; color:#fff; }
@@ -1535,6 +1576,22 @@
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#BE9A46" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>
       </span>
       <span class="menu-label">Iklan Pop-up</span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+    </button>
+
+    <button id="akun-siaran-btn" class="menu-row" style="display:none;" onclick="openSiaran()">
+      <span class="menu-icon" style="background:rgba(190,154,70,0.16);">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#BE9A46" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/><path d="M19 2.5l1.5 1.5M5 2.5 3.5 4"/></svg>
+      </span>
+      <span class="menu-label">Iklan Siaran — Notif Terjadwal</span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+    </button>
+
+    <button id="akun-sosl-btn" class="menu-row" style="display:none;" onclick="openSosLog()">
+      <span class="menu-icon" style="background:rgba(220,38,38,0.10);">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#DC2626" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12Z"/><path d="M12 7v4M12 14h.01"/></svg>
+      </span>
+      <span class="menu-label">Riwayat Laporan Darurat</span>
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
     </button>
 
@@ -2222,6 +2279,101 @@
   </div>
   <div class="scroll-page" style="padding-top:16px;">
     <div id="admin-list"></div>
+  </div>
+</div>
+
+<!-- ===================== OVERLAY : RIWAYAT LAPORAN DARURAT (admin) ===================== -->
+<div id="page-sosl" class="overlay-page">
+  <div class="overlay-header">
+    <button class="back-btn" onclick="closeSosLog()">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+    </button>
+    <div class="font-display" style="font-size:19px; font-weight:700; flex:1;">Riwayat Laporan Darurat</div>
+    <button class="back-btn" onclick="loadSosLog()" aria-label="Muat ulang">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+    </button>
+  </div>
+  <div id="sosl-map" class="sosl-map"></div>
+  <div class="scroll-page" style="padding-top:12px;">
+    <div class="sosl-note">Lokasi yang tercatat adalah titik <b>saat tombol darurat ditekan</b>. Riwayat terhapus otomatis setelah 30 hari.</div>
+    <div id="sosl-list"></div>
+  </div>
+</div>
+
+<!-- ===================== OVERLAY : IKLAN SIARAN (admin) ===================== -->
+<div id="page-siaran" class="overlay-page">
+  <div class="overlay-header">
+    <button class="back-btn" onclick="closeSiaran()">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+    </button>
+    <div class="font-display" style="font-size:19px; font-weight:700; flex:1;">Iklan Siaran</div>
+  </div>
+  <div class="scroll-page" style="padding-top:14px;">
+    <div class="si-intro">Notifikasi otomatis ke <b>semua pengguna</b> Nuqto (aplikasi Android & browser) pada waktu yang kamu atur. Semua waktu memakai <b>jam Kairo</b>.</div>
+    <button class="si-new" onclick="openSiaranForm(null)">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg> Jadwal baru
+    </button>
+    <div id="siaran-list"></div>
+  </div>
+</div>
+
+<div id="page-siaran-form" class="overlay-page">
+  <div class="overlay-header">
+    <button class="back-btn" onclick="closeSiaranForm()">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+    </button>
+    <div id="siaran-form-title" class="font-display" style="font-size:19px; font-weight:700; flex:1;">Jadwal baru</div>
+  </div>
+  <div class="scroll-page" style="padding-top:14px;">
+    <label class="field-label">Judul notifikasi</label>
+    <input id="si-title" class="field-input mb-3" type="text" maxlength="120" placeholder="cth. Waktunya Dzikir Pagi 🌤️">
+    <label class="field-label">Isi pesan</label>
+    <textarea id="si-body" class="field-input mb-3" rows="3" maxlength="500" placeholder="cth. Yuk luangkan 5 menit untuk dzikir pagi hari ini."></textarea>
+
+    <label class="field-label">Kapan dikirim?</label>
+    <div class="si-chips" id="si-type">
+      <button data-v="daily" class="on">Jam tetap</button><button data-v="prayer">Waktu sholat</button><button data-v="once">Sekali saja</button>
+    </div>
+    <div id="si-f-daily" class="si-box">
+      <label class="field-label">Jam (Kairo)</label>
+      <input id="si-time" class="field-input" type="time" value="07:00">
+    </div>
+    <div id="si-f-prayer" class="si-box" style="display:none;">
+      <div class="si-row">
+        <select id="si-offset-abs" class="field-input"><option value="0">Tepat</option><option>5</option><option>10</option><option selected>15</option><option>20</option><option>30</option><option>45</option><option>60</option><option>90</option><option>120</option></select>
+        <select id="si-offset-dir" class="field-input" style="flex:1.6;"><option value="-1" selected>menit sebelum</option><option value="1">menit sesudah</option></select>
+      </div>
+      <div class="si-row" style="margin-top:8px;">
+        <select id="si-prayer" class="field-input"><option value="subuh">Subuh</option><option value="terbit">Terbit</option><option value="dzuhur">Dzuhur</option><option value="ashar">Ashar</option><option value="maghrib" selected>Maghrib</option><option value="isya">Isya</option></select>
+      </div>
+      <div id="si-prayer-prev" class="si-hint"></div>
+    </div>
+    <div id="si-f-once" class="si-box" style="display:none;">
+      <label class="field-label">Tanggal & jam (Kairo)</label>
+      <input id="si-runat" class="field-input" type="datetime-local">
+    </div>
+
+    <div id="si-f-days">
+      <label class="field-label" style="margin-top:12px;">Hari <span class="si-hint" style="display:inline;">(kosongkan = setiap hari)</span></label>
+      <div class="si-chips si-days" id="si-days">
+        <button data-d="0">Min</button><button data-d="1">Sen</button><button data-d="2">Sel</button><button data-d="3">Rab</button><button data-d="4">Kam</button><button data-d="5">Jum</button><button data-d="6">Sab</button>
+      </div>
+      <label class="field-label" style="margin-top:12px;">Periode <span class="si-hint" style="display:inline;">(opsional)</span></label>
+      <div class="si-row">
+        <input id="si-start" class="field-input" type="date" aria-label="Mulai">
+        <span class="si-hint" style="align-self:center;">s/d</span>
+        <input id="si-end" class="field-input" type="date" aria-label="Selesai">
+      </div>
+    </div>
+
+    <label class="si-active"><input id="si-active" type="checkbox" checked> Aktif</label>
+
+    <button class="si-test" onclick="testSiaran()">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>
+      Kirim tes ke HP saya saja
+    </button>
+    <button class="btn-primary maqom" style="margin-top:10px;" onclick="saveSiaran()">Simpan jadwal</button>
+    <button id="si-delete" class="si-del" style="display:none;" onclick="deleteSiaran()">Hapus jadwal ini</button>
   </div>
 </div>
 
@@ -4771,16 +4923,25 @@ async function loadSholat(){
   const listEl = document.getElementById('sholat-list');
   const nextEl = document.getElementById('sholat-next');
   const locEl = document.getElementById('sholat-loc');
-  listEl.innerHTML = '<div class="empty-state">Menghitung jadwal…</div>';
-  nextEl.style.display = 'none';
-  locEl.textContent = 'Mengambil lokasi…';
-  const getCoords = () => new Promise(res => {
-    if(!navigator.geolocation) return res(null);
-    navigator.geolocation.getCurrentPosition(p => res({ lat:p.coords.latitude, lng:p.coords.longitude }), () => res(null), { timeout:6000 });
-  });
+  // 1) tampil LANGSUNG dari lokasi terakhir tersimpan (tanpa menunggu GPS) …
+  let saved = null;
+  try{ saved = JSON.parse(localStorage.getItem('nuqto_last_coords') || 'null'); if(!saved || !isFinite(saved.lat)) saved = null; }catch(e){}
+  _sholatCompute(saved, !!saved);
+  // 2) … lalu perbarui diam-diam begitu GPS siap (kalau lokasinya berubah cukup jauh)
+  if(!navigator.geolocation) return;
+  navigator.geolocation.getCurrentPosition(p => {
+    const c = { lat:p.coords.latitude, lng:p.coords.longitude };
+    try{ localStorage.setItem('nuqto_last_coords', JSON.stringify(c)); _hsNext = null; }catch(e){}  // dipakai jam sholat Beranda
+    if(!document.getElementById('page-sholat').classList.contains('open')) return;
+    const moved = !saved || Math.abs(saved.lat - c.lat) > 0.02 || Math.abs(saved.lng - c.lng) > 0.02;
+    if(moved || !saved) _sholatCompute(c, true);
+    else document.getElementById('sholat-place').textContent = 'Lokasi kamu';
+  }, () => {}, { timeout:8000, maximumAge:600000 });
+}
+function _sholatCompute(c, isUser){
+  const listEl = document.getElementById('sholat-list');
+  const locEl = document.getElementById('sholat-loc');
   try{
-    const c = await getCoords();
-    if(c){ try{ localStorage.setItem('nuqto_last_coords', JSON.stringify(c)); _hsNext = null; }catch(e){} }  // dipakai jam sholat Beranda
     const lat = c ? c.lat : 30.0444, lng = c ? c.lng : 31.2357;
     const tzName = (Intl.DateTimeFormat().resolvedOptions().timeZone) || 'Africa/Cairo';
     const tzOff = -new Date().getTimezoneOffset()/60;
@@ -4796,8 +4957,8 @@ async function loadSholat(){
     let hijAr = '';
     try{ hijAr = new Intl.DateTimeFormat('ar-u-ca-islamic-umalqura', { day:'numeric', month:'long' }).format(now); }catch(e){}
     document.getElementById('sholat-hijar').textContent = hijAr;
-    document.getElementById('sholat-place').textContent = c ? 'Lokasi kamu' : 'Kairo';
-    document.getElementById('sholat-method').textContent = 'Perhitungan: ' + m.label + (c ? '' : ' · izinkan lokasi agar sesuai tempatmu');
+    document.getElementById('sholat-place').textContent = isUser ? 'Lokasi kamu' : 'Kairo';
+    document.getElementById('sholat-method').textContent = 'Perhitungan: ' + m.label + (isUser ? '' : ' · izinkan lokasi agar sesuai tempatmu');
     locEl.textContent = now.toLocaleDateString('id-ID', { weekday:'long', day:'numeric', month:'long', year:'numeric' }) + (hij ? ' · ' + hij : '');
     const prayers = [
       ['Subuh', t.Fajr], ['Terbit', t.Sunrise], ['Dzuhur', t.Dhuhr], ['Ashar', t.Asr], ['Maghrib', t.Maghrib], ['Isya', t.Isha]
@@ -5203,6 +5364,8 @@ function updateAuthUI(){
     if(adminBtn) adminBtn.style.display = isAdmin() ? '' : 'none';
     if(adBtn) adBtn.style.display = isAdmin() ? '' : 'none';
     if(usersBtn) usersBtn.style.display = isAdmin() ? '' : 'none';
+    { const sb2 = document.getElementById('akun-siaran-btn'); if(sb2) sb2.style.display = isAdmin() ? '' : 'none'; }
+    { const sl = document.getElementById('akun-sosl-btn'); if(sl) sl.style.display = isAdmin() ? '' : 'none'; }
     if(isAdmin()) refreshAdminBadge();
   } else {
     if(name) name.textContent = 'Tamu';
@@ -5211,6 +5374,8 @@ function updateAuthUI(){
     if(adminBtn) adminBtn.style.display = 'none';
     if(adBtn) adBtn.style.display = 'none';
     if(usersBtn) usersBtn.style.display = 'none';
+    { const sb2 = document.getElementById('akun-siaran-btn'); if(sb2) sb2.style.display = 'none'; }
+    { const sl = document.getElementById('akun-sosl-btn'); if(sl) sl.style.display = 'none'; }
   }
   if(addJobBtn) addJobBtn.style.display = currentUser ? '' : 'none';
 }
@@ -5365,6 +5530,209 @@ function openAdmin(){
   loadPendingAdmin();
 }
 function closeAdmin(){ document.getElementById('page-admin').classList.remove('open'); }
+
+/* ===================== RIWAYAT LAPORAN DARURAT (admin) =====================
+   Data: tabel emergency_log — diisi trigger DB saat laporan dibuat (lokasi SAAT tombol ditekan). RLS: admin saja. */
+let _soslMap = null, _soslMarkers = [], _soslRows = [];
+function openSosLog(){
+  if(!isAdmin()){ showToast('Khusus admin'); return; }
+  document.getElementById('page-sosl').classList.add('open');
+  if(!_soslMap){
+    _soslMap = makeMlMapSimple('sosl-map', [30.0444, 31.2357], 11);
+  } else setTimeout(() => _soslMap.resize(), 300);
+  loadSosLog();
+}
+function closeSosLog(){ document.getElementById('page-sosl').classList.remove('open'); }
+function _soslGmaps(i){ const r = _soslRows[i]; if(r) window.open('https://www.google.com/maps/search/?api=1&query=' + r.lat + ',' + r.lng, '_blank'); }
+function _soslFocus(i){
+  const r = _soslRows[i]; if(!r || !_soslMap) return;
+  _soslMap.flyTo({ center:[r.lng, r.lat], zoom:16.5, duration:900 });
+  document.querySelectorAll('.sosl-item').forEach((el, k) => el.classList.toggle('sel', k === i));
+}
+async function _soslDelete(i){
+  const r = _soslRows[i]; if(!r) return;
+  if(!confirm('Hapus catatan laporan darurat ini dari riwayat?')) return;
+  const { data, error } = await sb.from('emergency_log').delete().eq('id', r.id).select('id');
+  if(error || !data || !data.length){ showToast('Gagal menghapus'); return; }
+  showToast('Catatan dihapus'); loadSosLog();
+}
+async function loadSosLog(){
+  const list = document.getElementById('sosl-list');
+  list.innerHTML = '<div class="empty-state">Memuat…</div>';
+  const { data, error } = await sb.from('emergency_log').select('*').order('created_at', { ascending:false }).limit(200);
+  if(error){ list.innerHTML = '<div class="empty-state">Gagal memuat: ' + escapeHtml(error.message) + '</div>'; return; }
+  _soslRows = data || [];
+  _soslMarkers.forEach(m => m.remove()); _soslMarkers = [];
+  if(!_soslRows.length){ list.innerHTML = '<div class="empty-state">Belum ada laporan darurat dalam 30 hari terakhir.</div>'; return; }
+  const fmt = iso => new Date(iso).toLocaleString('id-ID', { timeZone:'Africa/Cairo', weekday:'short', day:'numeric', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit' });
+  list.innerHTML = _soslRows.map((r, i) => {
+    const nama = r.account_name || r.sos_name || 'Tanpa nama';
+    const sos = r.sos_name && r.sos_name !== r.account_name ? '<br><span>Nama di laporan:</span> ' + escapeHtml(r.sos_name) : '';
+    return `<div class="sosl-item">
+      <div class="sosl-top"><span class="sosl-num">${i + 1}</span>
+        <div class="sosl-name">${escapeHtml(nama)}<small>${escapeHtml(r.email || (r.user_id ? 'akun terhapus' : 'tanpa akun'))}</small></div></div>
+      <div class="sosl-meta"><span>Waktu:</span> ${escapeHtml(fmt(r.created_at))} (Kairo)${sos}<br><span>Titik:</span> ${(+r.lat).toFixed(6)}, ${(+r.lng).toFixed(6)}</div>
+      <div class="sosl-acts">
+        <button class="a" onclick="_soslFocus(${i})"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg>Lihat di peta</button>
+        <button class="g" onclick="_soslGmaps(${i})"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>Google Maps</button>
+      </div>
+      <button class="sosl-del" onclick="_soslDelete(${i})">Hapus dari riwayat</button>
+    </div>`;
+  }).join('');
+  // penanda bernomor di peta
+  const addMarkers = () => {
+    const b = new maplibregl.LngLatBounds();
+    _soslRows.forEach((r, i) => {
+      const el = document.createElement('div'); el.className = 'sosl-pin'; el.innerHTML = '<span>' + (i + 1) + '</span>';
+      el.addEventListener('click', () => { _soslFocus(i); const it = document.querySelectorAll('.sosl-item')[i]; if(it) it.scrollIntoView({ behavior:'smooth', block:'center' }); });
+      _soslMarkers.push(new maplibregl.Marker({ element:el, anchor:'bottom', offset:[0, -6], pitchAlignment:'viewport', rotationAlignment:'viewport' }).setLngLat([r.lng, r.lat]).addTo(_soslMap));
+      b.extend([r.lng, r.lat]);
+    });
+    if(_soslRows.length === 1) _soslMap.jumpTo({ center:[_soslRows[0].lng, _soslRows[0].lat], zoom:15 });
+    else _soslMap.fitBounds(b, { padding:50, maxZoom:15, duration:0 });
+  };
+  if(_soslMap.loaded()) addMarkers(); else _soslMap.once('load', addMarkers);
+}
+
+/* ===================== IKLAN SIARAN (admin) — notif terjadwal ke semua user =====================
+   Data: tabel scheduled_notifs (RLS admin). Pengiriman: edge function scheduled-notifs (pg_cron tiap menit). */
+const SI_PRAYER = { subuh:'Subuh', terbit:'Terbit', dzuhur:'Dzuhur', ashar:'Ashar', maghrib:'Maghrib', isya:'Isya' };
+const SI_DAY = ['Min','Sen','Sel','Rab','Kam','Jum','Sab'];
+let _siRows = [], _siEdit = null, _siPrev = null;
+function openSiaran(){
+  if(!isAdmin()){ showToast('Khusus admin'); return; }
+  document.getElementById('page-siaran').classList.add('open');
+  loadSiaran();
+}
+function closeSiaran(){ document.getElementById('page-siaran').classList.remove('open'); }
+function _siWhen(r){
+  let w = '';
+  if(r.schedule_type === 'daily') w = 'Jam ' + String(r.time_of_day || '').slice(0, 5);
+  else if(r.schedule_type === 'prayer'){ const o = +r.offset_min || 0; w = (o === 0 ? 'Tepat ' : Math.abs(o) + ' mnt ' + (o < 0 ? 'sebelum ' : 'sesudah ')) + (SI_PRAYER[r.prayer] || r.prayer); }
+  else if(r.schedule_type === 'once' && r.run_at) w = 'Sekali · ' + new Date(r.run_at).toLocaleString('id-ID', { timeZone:'Africa/Cairo', day:'numeric', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit' });
+  if(r.schedule_type !== 'once') w += ' · ' + (r.days_of_week && r.days_of_week.length ? r.days_of_week.slice().sort().map(d => SI_DAY[d]).join(', ') : 'setiap hari');
+  if(r.start_date || r.end_date) w += ' · ' + (r.start_date || '…') + ' s/d ' + (r.end_date || '…');
+  return w;
+}
+async function loadSiaran(){
+  const el = document.getElementById('siaran-list');
+  el.innerHTML = '<div class="empty-state">Memuat…</div>';
+  const { data, error } = await sb.from('scheduled_notifs').select('*').order('created_at', { ascending:false });
+  if(error){ el.innerHTML = '<div class="empty-state">Gagal memuat: ' + escapeHtml(error.message) + '</div>'; return; }
+  _siRows = data || [];
+  if(!_siRows.length){ el.innerHTML = '<div class="empty-state">Belum ada jadwal. Ketuk "Jadwal baru" untuk membuat.</div>'; return; }
+  el.innerHTML = _siRows.map((r, i) => `
+    <div class="si-card ${r.is_active ? '' : 'off'}" onclick="openSiaranForm(${i})">
+      <div class="t">${escapeHtml(r.title)}${r.is_active ? '' : ' <span style="font-size:11px;color:var(--muted);">(nonaktif)</span>'}</div>
+      <div class="b">${escapeHtml(r.body)}</div>
+      <span class="w"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>${escapeHtml(_siWhen(r))}</span>
+      ${r.last_result ? '<div class="r">Terakhir: ' + escapeHtml(r.last_result) + '</div>' : ''}
+    </div>`).join('');
+}
+function _siSetType(t){
+  document.querySelectorAll('#si-type button').forEach(b => b.classList.toggle('on', b.dataset.v === t));
+  ['daily', 'prayer', 'once'].forEach(k => document.getElementById('si-f-' + k).style.display = k === t ? '' : 'none');
+  document.getElementById('si-f-days').style.display = t === 'once' ? 'none' : '';
+  if(t === 'prayer') _siPrayerPreview();
+}
+function _siType(){ const b = document.querySelector('#si-type button.on'); return b ? b.dataset.v : 'daily'; }
+async function _siPrayerPreview(){
+  const box = document.getElementById('si-prayer-prev');
+  const show = () => {
+    if(!_siPrev || !_siPrev.times){ box.textContent = ''; return; }
+    const p = document.getElementById('si-prayer').value, o = (+document.getElementById('si-offset-abs').value || 0) * (+document.getElementById('si-offset-dir').value);
+    const base = _siPrev.times[p]; if(!base) return;
+    const [h, m] = base.split(':').map(Number); let t = h * 60 + m + o; t = ((t % 1440) + 1440) % 1440;
+    box.textContent = SI_PRAYER[p] + ' hari ini (Kairo) ' + base + ' → notif terkirim sekitar ' + String(Math.floor(t / 60)).padStart(2, '0') + ':' + String(t % 60).padStart(2, '0') + '. Ikut bergeser otomatis tiap hari.';
+  };
+  show();
+  if(!_siPrev){ try{ const { data } = await sb.functions.invoke('scheduled-notifs', { body:{ preview:true } }); _siPrev = data; show(); }catch(e){} }
+}
+function openSiaranForm(i){
+  const r = i == null ? null : _siRows[i];
+  _siEdit = r;
+  document.getElementById('siaran-form-title').textContent = r ? 'Ubah jadwal' : 'Jadwal baru';
+  document.getElementById('si-title').value = r ? r.title : '';
+  document.getElementById('si-body').value = r ? r.body : '';
+  document.getElementById('si-time').value = r && r.time_of_day ? String(r.time_of_day).slice(0, 5) : '07:00';
+  document.getElementById('si-prayer').value = r && r.prayer ? r.prayer : 'maghrib';
+  const off = r ? (+r.offset_min || 0) : -15;
+  document.getElementById('si-offset-abs').value = String(Math.abs(off)) === '0' ? '0' : String(Math.abs(off));
+  document.getElementById('si-offset-dir').value = off > 0 ? '1' : '-1';
+  let ra = '';
+  if(r && r.run_at){ const p = new Intl.DateTimeFormat('en-CA', { timeZone:'Africa/Cairo', year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', hourCycle:'h23' }).formatToParts(new Date(r.run_at)); const g = k => p.find(x => x.type === k).value; ra = g('year') + '-' + g('month') + '-' + g('day') + 'T' + g('hour') + ':' + g('minute'); }
+  document.getElementById('si-runat').value = ra;
+  const days = r && r.days_of_week ? r.days_of_week : [];
+  document.querySelectorAll('#si-days button').forEach(b => b.classList.toggle('on', days.includes(+b.dataset.d)));
+  document.getElementById('si-start').value = r && r.start_date ? r.start_date : '';
+  document.getElementById('si-end').value = r && r.end_date ? r.end_date : '';
+  document.getElementById('si-active').checked = r ? !!r.is_active : true;
+  document.getElementById('si-delete').style.display = r ? '' : 'none';
+  _siSetType(r ? r.schedule_type : 'daily');
+  document.getElementById('page-siaran-form').classList.add('open');
+}
+function closeSiaranForm(){ document.getElementById('page-siaran-form').classList.remove('open'); }
+// tanggal+jam KAIRO dari input → ISO UTC
+function _siCairoToIso(v){
+  const [d, t] = v.split('T'); const [y, mo, da] = d.split('-').map(Number); const [h, mi] = t.split(':').map(Number);
+  const guess = Date.UTC(y, mo - 1, da, h, mi);
+  const p = new Intl.DateTimeFormat('en-US', { timeZone:'Africa/Cairo', hourCycle:'h23', year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit' }).formatToParts(new Date(guess));
+  const g = k => +p.find(x => x.type === k).value;
+  const off = Date.UTC(g('year'), g('month') - 1, g('day'), g('hour'), g('minute')) - guess;
+  return new Date(guess - off).toISOString();
+}
+function _siCollect(){
+  const title = document.getElementById('si-title').value.trim(), body = document.getElementById('si-body').value.trim();
+  if(!title || !body){ showToast('Judul & isi pesan wajib diisi'); return null; }
+  const type = _siType();
+  const row = { title, body, schedule_type:type, time_of_day:null, prayer:null, offset_min:0, run_at:null, days_of_week:null, start_date:null, end_date:null, is_active:document.getElementById('si-active').checked };
+  if(type === 'daily'){ const t = document.getElementById('si-time').value; if(!t){ showToast('Isi jamnya'); return null; } row.time_of_day = t; }
+  if(type === 'prayer'){ row.prayer = document.getElementById('si-prayer').value; row.offset_min = (+document.getElementById('si-offset-abs').value || 0) * (+document.getElementById('si-offset-dir').value); }
+  if(type === 'once'){
+    const v = document.getElementById('si-runat').value; if(!v){ showToast('Isi tanggal & jamnya'); return null; }
+    row.run_at = _siCairoToIso(v);
+    if(new Date(row.run_at) < new Date(Date.now() - 60000)){ showToast('Waktu sudah lewat'); return null; }
+  } else {
+    const days = [...document.querySelectorAll('#si-days button.on')].map(b => +b.dataset.d);
+    row.days_of_week = days.length && days.length < 7 ? days : null;
+    row.start_date = document.getElementById('si-start').value || null;
+    row.end_date = document.getElementById('si-end').value || null;
+    if(row.start_date && row.end_date && row.end_date < row.start_date){ showToast('Tanggal selesai sebelum tanggal mulai'); return null; }
+  }
+  return row;
+}
+async function saveSiaran(){
+  const row = _siCollect(); if(!row) return;
+  if(_siEdit){ row.last_sent_key = null; }   // waktu diubah → boleh terkirim lagi hari ini
+  const q = _siEdit ? sb.from('scheduled_notifs').update(row).eq('id', _siEdit.id).select('id') : sb.from('scheduled_notifs').insert(row).select('id');
+  const { data, error } = await q;
+  if(error || !data || !data.length){ showToast('Gagal menyimpan' + (error ? ': ' + error.message : '')); return; }
+  showToast(row.is_active ? 'Jadwal tersimpan & aktif ✓' : 'Jadwal tersimpan (nonaktif)');
+  closeSiaranForm(); loadSiaran();
+}
+async function deleteSiaran(){
+  if(!_siEdit) return;
+  if(!confirm('Hapus jadwal "' + _siEdit.title + '"?')) return;
+  const { data, error } = await sb.from('scheduled_notifs').delete().eq('id', _siEdit.id).select('id');
+  if(error || !data || !data.length){ showToast('Gagal menghapus'); return; }
+  showToast('Jadwal dihapus'); closeSiaranForm(); loadSiaran();
+}
+async function testSiaran(){
+  const title = document.getElementById('si-title').value.trim(), body = document.getElementById('si-body').value.trim();
+  if(!title || !body){ showToast('Isi judul & pesan dulu'); return; }
+  showToast('Mengirim tes ke HP kamu…');
+  try{
+    const { data, error } = await sb.functions.invoke('scheduled-notifs', { body:{ test:true, title, body } });
+    if(error || !data || !data.ok){ showToast('Tes gagal' + (data && data.error ? ': ' + data.error : '')); return; }
+    const n = (data.fcm || 0) + (data.web || 0), tot = (data.fcmTotal || 0) + (data.webTotal || 0);
+    showToast(tot ? 'Tes terkirim ke ' + n + ' dari ' + tot + ' perangkatmu' : 'HP kamu belum terdaftar notifikasi — aktifkan notifikasi dulu');
+  }catch(e){ showToast('Tes gagal'); }
+}
+document.addEventListener('click', e => {
+  const t = e.target.closest('#si-type button'); if(t){ _siSetType(t.dataset.v); return; }
+  const d = e.target.closest('#si-days button'); if(d){ d.classList.toggle('on'); }
+});
+['si-prayer', 'si-offset-abs', 'si-offset-dir'].forEach(id => document.addEventListener('change', e => { if(e.target.id === id) _siPrayerPreview(); }));
 
 async function loadPendingAdmin(){
   const list = document.getElementById('admin-list');
