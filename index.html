@@ -757,6 +757,58 @@
   .mq-loading{ display:flex; align-items:center; justify-content:center; height:100%; color:var(--muted); font-size:13px; text-align:center; padding:20px; }
   .mq-sub{ display:block; font-family:'Plus Jakarta Sans',sans-serif; font-size:11.5px; font-weight:600; color:var(--muted); margin-top:1px; }
 
+  /* ---- kurs mata uang (niaga) ---- */
+  #page-niaga{ background:#F4F6F3; }
+  .kx .kx-card{ background:#fff; border-radius:20px; padding:15px 16px; box-shadow:0 6px 20px rgba(16,18,16,.06); margin-bottom:12px; }
+  .kx-label{ display:flex; align-items:center; gap:9px; font-size:13px; font-weight:600; color:var(--muted); margin-bottom:10px; }
+  .kx-label.strong{ color:var(--ink); font-size:15px; font-weight:800; }
+  .kx-ic{ width:30px; height:30px; flex-shrink:0; border-radius:10px; background:var(--soft-green); color:var(--maqom); display:inline-flex; align-items:center; justify-content:center; }
+  .kx-row{ display:flex; align-items:center; gap:10px; }
+  .kx-amount{ flex:1; min-width:0; border:none; outline:none; background:transparent; padding:0; font-family:'Plus Jakarta Sans',sans-serif; font-size:34px; font-weight:800; color:var(--ink); -moz-appearance:textfield; }
+  .kx-amount::-webkit-outer-spin-button, .kx-amount::-webkit-inner-spin-button{ -webkit-appearance:none; margin:0; }
+  .kx-cur{ position:relative; display:flex; align-items:center; gap:9px; padding-left:12px; border-left:1px solid var(--divider); flex-shrink:0; cursor:pointer; color:var(--ink);
+    width:172px; box-sizing:border-box; }   /* lebar tetap → bendera atas & bawah sejajar */
+  .kx-cur-txt{ flex:1; min-width:0; }
+  .kx-cur-txt small{ max-width:none !important; }
+  .kx-flag{ width:38px; height:38px; border-radius:50%; flex-shrink:0; background:#E9EEEA center/cover no-repeat; box-shadow:0 0 0 1px rgba(0,0,0,.08);
+    display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:800; color:var(--maqom); }
+  .kx-cur-txt b{ display:block; font-size:16px; font-weight:800; line-height:1.2; }
+  .kx-cur-txt small{ display:block; font-size:11px; color:var(--muted); white-space:nowrap; max-width:104px; overflow:hidden; text-overflow:ellipsis; }
+  .kx-chev{ color:var(--muted); }
+  @media (max-width:400px){
+    .kx-flag{ width:34px; height:34px; }
+    .kx-cur{ gap:7px; padding-left:10px; width:150px; }
+    .kx-cur-txt small{ max-width:80px; }
+    .kx-detail b{ white-space:normal; font-size:13px; }
+    .kx-detail > div{ gap:8px; }
+    .kx-detail > div:first-child{ padding-right:8px; margin-right:10px; }
+  }
+  .kx-select{ position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer; font-size:16px; }
+  .kx-result{ flex:1; min-width:0; font-family:'Plus Jakarta Sans',sans-serif; font-size:32px; font-weight:800; color:var(--maqom); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; letter-spacing:-0.02em; }
+  .kx-swap{ display:flex; align-items:center; gap:10px; margin:-4px 0 8px; }
+  .kx-swap span{ flex:1; height:1px; background:#DADFD9; }
+  .kx-swap button{ width:44px; height:44px; border-radius:50%; border:none; background:#fff; color:var(--maqom); box-shadow:0 4px 14px rgba(16,18,16,.10); display:flex; align-items:center; justify-content:center; cursor:pointer; }
+  .kx-swap button:active{ transform:rotate(180deg); transition:transform .25s; }
+  .kx-info{ display:flex; align-items:center; gap:12px; background:var(--soft-green); border-radius:16px; padding:12px 14px; margin-bottom:12px; }
+  .kx-info-ic{ width:30px; height:30px; flex-shrink:0; border-radius:50%; background:var(--maqom); color:#fff; display:flex; align-items:center; justify-content:center; font:800 15px Georgia,serif; }
+  .kx-info b{ display:block; font-size:14.5px; font-weight:800; color:var(--ink); }
+  .kx-info small{ display:block; font-size:11.5px; color:var(--muted); margin-top:1px; }
+  .kx-info.off{ background:#FFF4E2; } .kx-info.off .kx-info-ic{ background:var(--amber); }
+  .kx-chart-head{ display:flex; align-items:center; gap:9px; margin-bottom:6px; }
+  .kx-chart-head b{ flex:1; min-width:0; font-size:14px; font-weight:800; color:var(--ink); }
+  .kx-seg{ display:flex; background:#F1F2EF; border-radius:999px; padding:3px; flex-shrink:0; }
+  .kx-seg button{ border:none; background:none; font-family:inherit; font-size:12px; font-weight:700; color:var(--muted); padding:6px 9px; border-radius:999px; cursor:pointer; }
+  .kx-seg button.on{ background:var(--maqom); color:#fff; }
+  .kx-chart{ height:190px; position:relative; }
+  .kx-chart svg{ width:100%; height:100%; display:block; overflow:visible; }
+  .kx-chart-empty{ height:100%; display:flex; align-items:center; justify-content:center; text-align:center; font-size:12px; color:var(--muted); padding:0 20px; }
+  .kx-detail{ display:flex; }
+  .kx-detail > div{ flex:1; min-width:0; display:flex; align-items:center; gap:10px; }
+  .kx-detail > div:first-child{ border-right:1px solid var(--divider); padding-right:10px; margin-right:12px; }
+  .kx-detail > div > span:last-child{ min-width:0; flex:1; }
+  .kx-detail small{ display:block; font-size:11px; color:var(--muted); }
+  .kx-detail b{ display:block; font-size:14.5px; font-weight:800; color:var(--ink); white-space:nowrap; }
+
   /* ---- doa harian ---- */
   .doa-chev{ flex-shrink:0; }
   .doa-arab{ font-family:'Scheherazade New', serif; font-size:27px; line-height:2.05; text-align:center; color:var(--ink); direction:rtl; }
@@ -1794,20 +1846,67 @@
     </button>
     <div class="font-display" style="font-size:19px; font-weight:700; flex:1;">Kurs Mata Uang</div>
   </div>
-  <div class="scroll-page" style="padding-top:16px;">
-    <label class="field-label">Jumlah</label>
-    <input id="kurs-amount" class="field-input mb-4" type="number" inputmode="decimal" value="1" oninput="hitungKurs()" />
-    <label class="field-label">Dari</label>
-    <select id="kurs-from" class="field-input mb-3" onchange="hitungKurs()"></select>
-    <div style="text-align:center; margin:2px 0 8px;">
-      <button onclick="tukarKurs()" aria-label="Tukar arah" style="background:rgba(23,80,56,0.1); border:none; border-radius:50%; width:40px; height:40px; cursor:pointer; display:inline-flex; align-items:center; justify-content:center;">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--maqom)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10l0-5 3 3M7 5l-3 3"/><path d="M17 14l0 5-3-3M17 19l3-3"/></svg>
-      </button>
+  <div class="scroll-page kx" style="padding-top:10px;">
+    <!-- jumlah + mata uang asal -->
+    <div class="kx-card">
+      <div class="kx-label"><span class="kx-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"/></svg></span>Jumlah yang ingin dikonversi</div>
+      <div class="kx-row">
+        <input id="kurs-amount" class="kx-amount" type="number" inputmode="decimal" value="1" oninput="hitungKurs()" aria-label="Jumlah" />
+        <label class="kx-cur">
+          <span class="kx-flag" id="kurs-from-flag"></span>
+          <span class="kx-cur-txt"><b id="kurs-from-code">IDR</b><small id="kurs-from-name">Rupiah Indonesia</small></span>
+          <svg class="kx-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          <select id="kurs-from" class="kx-select" onchange="hitungKurs()" aria-label="Dari mata uang"></select>
+        </label>
+      </div>
     </div>
-    <label class="field-label">Ke</label>
-    <select id="kurs-to" class="field-input mb-4" onchange="hitungKurs()"></select>
-    <div id="kurs-result" style="text-align:center; font-size:24px; font-weight:800; color:var(--maqom-deep); background:var(--soft-green); border-radius:14px; padding:18px 12px; margin-top:6px;">—</div>
-    <div id="kurs-note" style="font-size:11.5px; color:var(--muted); text-align:center; margin-top:10px;"></div>
+
+    <div class="kx-swap"><span></span>
+      <button onclick="tukarKurs()" aria-label="Tukar arah">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4v16M4 8l4-4 4 4"/><path d="M16 20V4M20 16l-4 4-4-4"/></svg>
+      </button><span></span>
+    </div>
+
+    <!-- hasil + mata uang tujuan -->
+    <div class="kx-card">
+      <div class="kx-label"><span class="kx-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 20v-6M12 20V9M18 20V4"/></svg></span>Hasil Konversi</div>
+      <div class="kx-row">
+        <div id="kurs-result" class="kx-result">—</div>
+        <label class="kx-cur">
+          <span class="kx-flag" id="kurs-to-flag"></span>
+          <span class="kx-cur-txt"><b id="kurs-to-code">EGP</b><small id="kurs-to-name">Pound Mesir</small></span>
+          <svg class="kx-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          <select id="kurs-to" class="kx-select" onchange="hitungKurs()" aria-label="Ke mata uang"></select>
+        </label>
+      </div>
+    </div>
+
+    <!-- info kurs -->
+    <div class="kx-info" id="kurs-info">
+      <span class="kx-info-ic">i</span>
+      <div style="min-width:0;"><b id="kurs-rate">—</b><small id="kurs-note"></small></div>
+    </div>
+
+    <!-- grafik -->
+    <div class="kx-card">
+      <div class="kx-chart-head">
+        <span class="kx-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 17 6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></span>
+        <b id="kurs-chart-title">Grafik Kurs 7 Hari Terakhir</b>
+        <div class="kx-seg" id="kurs-seg">
+          <button class="on" onclick="setKursRange(7)">7H</button><button onclick="setKursRange(30)">30H</button><button onclick="setKursRange(90)">90H</button>
+        </div>
+      </div>
+      <div id="kurs-chart" class="kx-chart"></div>
+    </div>
+
+    <!-- detail -->
+    <div class="kx-card">
+      <div class="kx-label strong"><span class="kx-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></span>Detail Informasi</div>
+      <div class="kx-detail">
+        <div><span class="kx-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h14l-4-4M20 16H6l4 4"/></svg></span><span><small>Pasangan Mata Uang</small><b id="kurs-pair">IDR / EGP</b></span></div>
+        <div><span class="kx-ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></span><span><small>Waktu Pembaruan</small><b id="kurs-time">—</b></span></div>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -4307,11 +4406,13 @@ async function refreshKurs(force){
   })();
   try{ return await _kursFetching; } finally { _kursFetching = null; }
 }
-function _kursTgl(){
-  const bln = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+function _kursTgl(panjang){
+  const bln = panjang
+    ? ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember']
+    : ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
   if(_kurs.fetchedAt){
     const d = new Date(_kurs.fetchedAt);
-    return d.getDate() + ' ' + bln[d.getMonth()] + ' ' + d.getFullYear() + ', ' + String(d.getHours()).padStart(2,'0') + '.' + String(d.getMinutes()).padStart(2,'0');
+    return d.getDate() + ' ' + bln[d.getMonth()] + ' ' + d.getFullYear() + ', ' + String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0');
   }
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(_kurs.date || '');
   return m ? (+m[3]) + ' ' + bln[+m[2] - 1] + ' ' + m[1] : (_kurs.date || '');
@@ -4345,22 +4446,143 @@ function formatKurs(n){
   if(n > 0 && n < 1) return n.toLocaleString('id-ID', { maximumSignificantDigits: 4 });
   return n.toLocaleString('id-ID', { maximumFractionDigits: 4 });
 }
+const KURS_FLAG = { idr:'id', egp:'eg', sar:'sa', usd:'us', eur:'eu', myr:'my', aed:'ae', try:'tr', gbp:'gb', sgd:'sg', jpy:'jp', qar:'qa', kwd:'kw', cny:'cn' };
+const _kursFlagOk = {};
+function _kursSetCur(side, code){
+  const item = KURS_LIST.find(c => c[0] === code);
+  document.getElementById('kurs-' + side + '-code').textContent = code.toUpperCase();
+  document.getElementById('kurs-' + side + '-name').textContent = item ? item[1].replace(/\s*\([A-Z]+\)\s*$/, '') : '';
+  const el = document.getElementById('kurs-' + side + '-flag');
+  if(el.dataset.code === code) return;
+  el.dataset.code = code;
+  el.style.backgroundImage = ''; el.textContent = code.toUpperCase();
+  const url = 'https://flagcdn.com/w80/' + (KURS_FLAG[code] || code.slice(0, 2)) + '.png';
+  const show = () => { if(el.dataset.code === code){ el.style.backgroundImage = 'url(' + url + ')'; el.textContent = ''; } };
+  if(_kursFlagOk[url]) return show();
+  const img = new Image();
+  img.onload = () => { _kursFlagOk[url] = 1; show(); };   // offline & belum pernah dimuat → tetap tampil kode
+  img.src = url;
+}
+
 // hitung langsung dari tabel tersimpan (basis USD) — tidak butuh internet
+let _kursChartKey = '';
 function hitungKurs(){
   const from = document.getElementById('kurs-from').value;
   const to = document.getElementById('kurs-to').value;
   const amount = parseFloat(document.getElementById('kurs-amount').value) || 0;
   const resEl = document.getElementById('kurs-result');
   const noteEl = document.getElementById('kurs-note');
+  const rateEl = document.getElementById('kurs-rate');
+  _kursSetCur('from', from); _kursSetCur('to', to);
+  document.getElementById('kurs-pair').textContent = from.toUpperCase() + ' / ' + to.toUpperCase();
+  document.getElementById('kurs-time').textContent = _kursTgl(false);
   const r = _kurs.rates;
-  if(r[from] == null || r[to] == null){ resEl.textContent = 'Kurs tidak tersedia'; noteEl.textContent = ''; return; }
+  if(r[from] == null || r[to] == null){ resEl.textContent = 'Tidak tersedia'; rateEl.textContent = ''; noteEl.textContent = ''; return; }
   const rate = r[to] / r[from];
-  resEl.textContent = formatKurs(amount * rate) + ' ' + to.toUpperCase();
+  const txt = formatKurs(amount * rate) + ' ' + to.toUpperCase();
+  resEl.textContent = txt;
+  // kecilkan huruf sampai muat (angka panjang di layar HP kecil)
+  let fsz = 32; resEl.style.fontSize = fsz + 'px';
+  while(fsz > 15 && resEl.scrollWidth > resEl.clientWidth + 1){ fsz -= 2; resEl.style.fontSize = fsz + 'px'; }
+  const amtEl = document.getElementById('kurs-amount'), al = String(amtEl.value).length;
+  amtEl.style.fontSize = (amtEl.clientWidth && al ? Math.max(18, Math.min(34, amtEl.clientWidth / (al * 0.62))) : 34) + 'px';
+  rateEl.textContent = '1 ' + from.toUpperCase() + ' = ' + formatKurs(rate) + ' ' + to.toUpperCase();
   const offline = navigator.onLine === false;
-  const asal = _kurs.bawaan ? 'kurs bawaan aplikasi ' + _kursTgl() : 'diperbarui ' + _kursTgl();
-  noteEl.textContent = '1 ' + from.toUpperCase() + ' = ' + formatKurs(rate) + ' ' + to.toUpperCase() + ' · ' +
-    (offline ? 'Offline — memakai ' + asal.replace('diperbarui ', 'kurs tersimpan ') + '. Akan diperbarui otomatis saat ada internet.' : asal);
+  document.getElementById('kurs-info').classList.toggle('off', offline);
+  noteEl.textContent = offline
+    ? 'Offline — memakai kurs tersimpan ' + _kursTgl(true) + '. Diperbarui otomatis saat ada internet.'
+    : (_kurs.bawaan ? 'Kurs bawaan aplikasi: ' : 'Terakhir diperbarui: ') + _kursTgl(true);
+  const key = from + to + _kursRange + (_kurs.fetchedAt || 0);
+  if(key !== _kursChartKey){ _kursChartKey = key; renderKursChart(); }
 }
+
+/* ---------- grafik kurs (data historis harian, disimpan offline) ---------- */
+const KURS_HIST_KEY = 'nuqto_kurs_hist_v1';
+let _kursHist = (() => { try{ return JSON.parse(localStorage.getItem(KURS_HIST_KEY) || '{}') || {}; }catch(e){ return {}; } })();
+let _kursRange = 7, _kursChartTok = 0;
+const _kursHistUrls = d => [
+  'https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@' + d + '/v1/currencies/usd.json',
+  'https://' + d + '.currency-api.pages.dev/v1/currencies/usd.json'
+];
+function _ymd(dt){ return dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2, '0') + '-' + String(dt.getDate()).padStart(2, '0'); }
+async function _kursFetchDay(d){
+  for(const url of _kursHistUrls(d)){
+    try{
+      const res = await fetch(url); if(!res.ok) continue;
+      const j = await res.json(); const r = j && j.usd; if(!r || typeof r.idr !== 'number') continue;
+      const keep = {}; KURS_LIST.forEach(c => { if(typeof r[c[0]] === 'number') keep[c[0]] = r[c[0]]; }); keep.usd = 1;
+      return keep;
+    }catch(e){}
+  }
+  return null;
+}
+function _kursSaveHist(){
+  const ks = Object.keys(_kursHist).sort();
+  while(ks.length > 130) delete _kursHist[ks.shift()];      // batasi ukuran simpanan
+  try{ localStorage.setItem(KURS_HIST_KEY, JSON.stringify(_kursHist)); }catch(e){}
+}
+function _kursPoints(days){
+  const step = days === 7 ? 1 : days === 30 ? 3 : 7, out = [], now = new Date();
+  for(let i = days - 1; i >= 1; i -= step){ const dt = new Date(now); dt.setDate(now.getDate() - i); out.push(_ymd(dt)); }
+  return out;                                                // + titik "hari ini" dari kurs terkini
+}
+function setKursRange(days){
+  _kursRange = days;
+  document.querySelectorAll('#kurs-seg button').forEach(b => b.classList.toggle('on', b.textContent === days + 'H'));
+  document.getElementById('kurs-chart-title').textContent = 'Grafik Kurs ' + days + ' Hari Terakhir';
+  _kursChartKey = ''; hitungKurs();
+}
+async function renderKursChart(){
+  const tok = ++_kursChartTok;
+  const dates = _kursPoints(_kursRange);
+  _drawKursChart(dates);
+  const missing = dates.filter(d => !_kursHist[d]);
+  if(!missing.length || navigator.onLine === false) return;
+  const got = await Promise.all(missing.map(d => _kursFetchDay(d).then(r => { if(r) _kursHist[d] = r; })));
+  if(got.length) _kursSaveHist();
+  if(tok === _kursChartTok) _drawKursChart(dates);
+}
+function _drawKursChart(dates){
+  const box = document.getElementById('kurs-chart');
+  const from = document.getElementById('kurs-from').value, to = document.getElementById('kurs-to').value;
+  const pts = [];
+  dates.forEach(d => { const r = _kursHist[d]; if(r && r[from] && r[to]) pts.push({ d, v:r[to] / r[from] }); });
+  const cr = _kurs.rates; if(cr[from] && cr[to]) pts.push({ d:_ymd(new Date()), v:cr[to] / cr[from], now:true });
+  if(pts.length < 2){
+    box.innerHTML = '<div class="kx-chart-empty">' + (navigator.onLine === false ? 'Grafik belum tersedia offline. Buka sekali saat ada internet, nanti tersimpan.' : 'Memuat grafik…') + '</div>';
+    return;
+  }
+  const W = box.clientWidth || 300, H = box.clientHeight || 190, L = 50, R = 12, T = 30, B = 24;
+  let lo = Math.min(...pts.map(p => p.v)), hi = Math.max(...pts.map(p => p.v));
+  if(hi === lo){ hi *= 1.001; lo *= 0.999; }
+  const pad = (hi - lo) * 0.15; lo -= pad; hi += pad;
+  const X = i => L + (W - L - R) * (pts.length === 1 ? 0.5 : i / (pts.length - 1));
+  const Y = v => T + (H - T - B) * (1 - (v - lo) / (hi - lo));
+  const fmt = v => formatKurs(v);
+  let grid = '';
+  [hi, (hi + lo) / 2, lo].forEach(v => {
+    grid += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(v) + '" y2="' + Y(v) + '" stroke="#ECEDEA" stroke-dasharray="3 4"/>' +
+            '<text x="' + (L - 6) + '" y="' + (Y(v) + 4) + '" text-anchor="end" font-size="10.5" fill="#8B8A85">' + fmt(v) + '</text>';
+  });
+  const line = pts.map((p, i) => (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(p.v).toFixed(1)).join(' ');
+  const area = line + ' L' + X(pts.length - 1).toFixed(1) + ' ' + (H - B) + ' L' + X(0).toFixed(1) + ' ' + (H - B) + ' Z';
+  const nLab = Math.min(pts.length, 7), labs = [];
+  for(let k = 0; k < nLab; k++) labs.push(Math.round(k * (pts.length - 1) / (nLab - 1 || 1)));
+  const xl = [...new Set(labs)].map(i => { const [y, m, d] = pts[i].d.split('-'); return '<text x="' + X(i) + '" y="' + (H - 6) + '" text-anchor="middle" font-size="10.5" fill="#8B8A85">' + (+d) + '/' + (+m) + '</text>'; }).join('');
+  const dots = pts.length <= 14 ? pts.map((p, i) => '<circle cx="' + X(i) + '" cy="' + Y(p.v) + '" r="3.2" fill="#175038"/>').join('') : '';
+  const li = pts.length - 1, lx = X(li), ly = Y(pts[li].v), lt = fmt(pts[li].v);
+  const tw = lt.length * 6.6 + 16, tx = Math.min(W - tw - 2, lx - tw / 2);
+  box.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none">' +
+    '<defs><linearGradient id="kxg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#175038" stop-opacity=".22"/><stop offset="1" stop-color="#175038" stop-opacity="0"/></linearGradient></defs>' +
+    grid + '<path d="' + area + '" fill="url(#kxg)"/>' +
+    '<path d="' + line + '" fill="none" stroke="#175038" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>' + dots +
+    '<line x1="' + lx + '" x2="' + lx + '" y1="' + ly + '" y2="' + (H - B) + '" stroke="#175038" stroke-opacity=".25" stroke-dasharray="3 3"/>' +
+    '<circle cx="' + lx + '" cy="' + ly + '" r="6" fill="#fff" stroke="#175038" stroke-width="2.4"/>' +
+    '<rect x="' + tx + '" y="' + (ly - 30) + '" width="' + tw + '" height="20" rx="10" fill="#175038"/>' +
+    '<text x="' + (tx + tw / 2) + '" y="' + (ly - 16) + '" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">' + lt + '</text>' +
+    xl + '</svg>';
+}
+window.addEventListener('resize', () => { if(document.getElementById('page-niaga').classList.contains('open')) _drawKursChart(_kursPoints(_kursRange)); });
 function closeSholat(){
   document.getElementById('page-sholat').classList.remove('open');
   if(sholatTimer){ clearInterval(sholatTimer); sholatTimer = null; }
