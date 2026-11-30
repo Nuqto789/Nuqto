@@ -915,6 +915,13 @@
   .amm-conj .aa{ flex:0 0 32%; text-align:right; font-size:20px; }
   .amm-conj .b{ flex:1; font-size:13px; font-style:italic; color:var(--ink-2); text-align:left; }
 
+  /* ---- tombol login Google ---- */
+  .btn-google{ width:100%; height:50px; border-radius:14px; border:1.5px solid #DADCE0; background:#fff; color:#1F1F1F; font-family:inherit; font-size:15px; font-weight:700;
+    display:flex; align-items:center; justify-content:center; gap:10px; cursor:pointer; box-shadow:0 1px 3px rgba(0,0,0,.06); }
+  .btn-google:active{ background:#F6F7F8; }
+  .auth-or{ display:flex; align-items:center; gap:10px; margin:16px 0 14px; font-size:12px; color:var(--muted); }
+  .auth-or::before, .auth-or::after{ content:""; flex:1; height:1px; background:var(--line); }
+
   /* ---- riwayat laporan darurat (admin) ---- */
   .sosl-map{ height:38vh; min-height:220px; flex-shrink:0; background:#ECEAE4; }
   .sosl-note{ font-size:12px; color:var(--muted); line-height:1.5; margin-bottom:12px; }
@@ -2163,8 +2170,10 @@
     <p style="font-size:12.5px; color:var(--muted); line-height:1.6; margin-bottom:16px;">Nama akun hanya bisa diubah <b>1× setiap 2 minggu</b>. Masukkan password Nuqto kamu untuk konfirmasi.</p>
     <label class="field-label">Nama baru</label>
     <input id="ubah-nama-input" class="field-input mb-4" type="text" placeholder="Nama tampilan kamu" />
-    <label class="field-label">Password</label>
-    <input id="ubah-nama-pass" class="field-input mb-5" type="password" autocomplete="current-password" placeholder="Password Nuqto kamu" />
+    <div id="ubah-nama-pass-wrap">
+      <label class="field-label">Password</label>
+      <input id="ubah-nama-pass" class="field-input mb-5" type="password" autocomplete="current-password" placeholder="Password Nuqto kamu" />
+    </div>
     <button id="ubah-nama-btn" class="btn-primary maqom" onclick="submitUbahNama()">Konfirmasi</button>
     <div id="ubah-nama-info" style="font-size:12px; color:var(--rust); text-align:center; margin-top:12px;"></div>
   </div>
@@ -2186,8 +2195,8 @@
       </div>
       <p style="font-size:13px; color:var(--ink-2); line-height:1.7; margin:0;">Menghapus akun akan menghapus <b>seluruh data kamu</b> secara permanen — titik yang kamu tambahkan, postingan, jadwal talaqqi, laporan, dan notifikasi. Data <b>tidak bisa dikembalikan</b>.</p>
     </div>
-    <p style="font-size:12.5px; color:var(--muted); line-height:1.6; margin-bottom:16px;">Masukkan password Nuqto kamu untuk mengonfirmasi penghapusan akun.</p>
-    <label class="field-label">Password</label>
+    <p id="hapus-akun-desc" style="font-size:12.5px; color:var(--muted); line-height:1.6; margin-bottom:16px;">Masukkan password Nuqto kamu untuk mengonfirmasi penghapusan akun.</p>
+    <label id="hapus-akun-label" class="field-label">Password</label>
     <input id="hapus-akun-pass" class="field-input mb-5" type="password" autocomplete="current-password" placeholder="Password Nuqto kamu" />
     <button id="hapus-akun-btn" class="btn-primary" style="background:#DC2626;" onclick="submitHapusAkun()">Hapus Akun Saya</button>
     <div id="hapus-akun-info" style="font-size:12px; color:var(--rust); text-align:center; margin-top:12px;"></div>
@@ -2455,6 +2464,15 @@
     <button id="tab-daftar" class="auth-tab" onclick="authTab('daftar')">Daftar</button>
   </div>
   <div id="auth-msg" style="font-size:12.5px; color:var(--muted); margin:16px 0 18px;">Masuk dengan email &amp; password kamu.</div>
+
+  <!-- Masuk / daftar dengan Google (web saja; di app Android disembunyikan sampai App Links siap) -->
+  <div id="auth-google-wrap">
+    <button type="button" id="auth-google-btn" class="btn-google" onclick="authGoogle()">
+      <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>
+      <span>Lanjut dengan Google</span>
+    </button>
+    <div class="auth-or"><span>atau pakai email</span></div>
+  </div>
 
   <div id="auth-name-wrap" style="display:none;">
     <label class="field-label">Nama</label>
@@ -5200,6 +5218,7 @@ function openUbahNama(){
   const info = document.getElementById('ubah-nama-info');
   input.value = (currentUser.user_metadata && currentUser.user_metadata.name) || '';
   pass.value = '';
+  document.getElementById('ubah-nama-pass-wrap').style.display = isGoogleOnly() ? 'none' : '';   // akun Google: tanpa password
   const last = currentUser.user_metadata && currentUser.user_metadata.name_changed_at;
   const locked = last && (Date.now() - new Date(last).getTime()) < NAMA_COOLDOWN_MS;
   if(locked){
@@ -5221,7 +5240,8 @@ async function submitUbahNama(){
   const pass = document.getElementById('ubah-nama-pass').value;
   const info = document.getElementById('ubah-nama-info');
   if(newName.length < 2){ info.textContent = 'Nama minimal 2 karakter.'; return; }
-  if(!pass){ info.textContent = 'Masukkan password untuk konfirmasi.'; return; }
+  const gOnly = isGoogleOnly();
+  if(!gOnly && !pass){ info.textContent = 'Masukkan password untuk konfirmasi.'; return; }
   const last = currentUser.user_metadata && currentUser.user_metadata.name_changed_at;
   if(last && (Date.now() - new Date(last).getTime()) < NAMA_COOLDOWN_MS){
     info.textContent = 'Nama hanya bisa diubah 1× setiap 2 minggu.'; return;
@@ -5232,8 +5252,10 @@ async function submitUbahNama(){
   const lbl = btn.textContent; btn.disabled = true; btn.textContent = 'Memverifikasi…'; info.textContent = '';
   try{
     // verifikasi password (email diambil otomatis dari akun — user hanya masukkan password)
-    const { error: perr } = await sb.auth.signInWithPassword({ email: currentUser.email, password: pass });
-    if(perr){ info.textContent = 'Password salah.'; btn.disabled = false; btn.textContent = lbl; return; }
+    if(!gOnly){
+      const { error: perr } = await sb.auth.signInWithPassword({ email: currentUser.email, password: pass });
+      if(perr){ info.textContent = 'Password salah.'; btn.disabled = false; btn.textContent = lbl; return; }
+    }
     const { error: uerr } = await sb.auth.updateUser({ data: { name: newName, name_changed_at: new Date().toISOString() } });
     if(uerr){ info.textContent = 'Gagal menyimpan: ' + uerr.message; btn.disabled = false; btn.textContent = lbl; return; }
     const { data } = await sb.auth.getUser(); if(data && data.user) currentUser = data.user;
@@ -5249,6 +5271,15 @@ function openHapusAkun(){
   if(!isLoggedIn() || !currentUser){ openAuth(); return; }
   document.getElementById('hapus-akun-pass').value = '';
   document.getElementById('hapus-akun-info').textContent = '';
+  // akun Google tak punya password Nuqto → konfirmasi dengan mengetik HAPUS
+  const g = isGoogleOnly(), inp = document.getElementById('hapus-akun-pass');
+  document.getElementById('hapus-akun-desc').textContent = g
+    ? 'Akun ini masuk lewat Google. Ketik HAPUS (huruf besar) untuk mengonfirmasi penghapusan akun.'
+    : 'Masukkan password Nuqto kamu untuk mengonfirmasi penghapusan akun.';
+  document.getElementById('hapus-akun-label').textContent = g ? 'Konfirmasi' : 'Password';
+  inp.type = g ? 'text' : 'password';
+  inp.placeholder = g ? 'Ketik HAPUS' : 'Password Nuqto kamu';
+  inp.autocomplete = g ? 'off' : 'current-password';
   document.getElementById('page-hapus-akun').classList.add('open');
 }
 function closeHapusAkun(){ document.getElementById('page-hapus-akun').classList.remove('open'); }
@@ -5256,13 +5287,17 @@ async function submitHapusAkun(){
   if(!isLoggedIn() || !currentUser){ openAuth(); return; }
   const pass = document.getElementById('hapus-akun-pass').value;
   const info = document.getElementById('hapus-akun-info');
-  if(!pass){ info.textContent = 'Masukkan password untuk konfirmasi.'; return; }
+  const gOnly = isGoogleOnly();
+  if(gOnly){ if(pass.trim() !== 'HAPUS'){ info.textContent = 'Ketik HAPUS (huruf besar) untuk konfirmasi.'; return; } }
+  else if(!pass){ info.textContent = 'Masukkan password untuk konfirmasi.'; return; }
   const btn = document.getElementById('hapus-akun-btn');
   const lbl = btn.textContent; btn.disabled = true; btn.textContent = 'Memverifikasi…'; info.textContent = '';
   try{
-    // verifikasi password (email diambil otomatis dari akun)
-    const { error: perr } = await sb.auth.signInWithPassword({ email: currentUser.email, password: pass });
-    if(perr){ info.textContent = 'Password salah.'; btn.disabled = false; btn.textContent = lbl; return; }
+    // verifikasi password (email diambil otomatis dari akun); akun Google murni sudah dikonfirmasi dgn "HAPUS"
+    if(!gOnly){
+      const { error: perr } = await sb.auth.signInWithPassword({ email: currentUser.email, password: pass });
+      if(perr){ info.textContent = 'Password salah.'; btn.disabled = false; btn.textContent = lbl; return; }
+    }
     btn.textContent = 'Menghapus akun…';
     // edge function menghapus data + akun; token user disertakan otomatis oleh sb
     const { data, error } = await sb.functions.invoke('delete-account', { body: {} });
@@ -5396,8 +5431,51 @@ function authTab(mode){
   document.getElementById('auth-name-wrap').style.display = mode === 'daftar' ? '' : 'none';
 }
 
+/* ---------- masuk / daftar dengan Google ----------
+   WEB saja untuk sekarang. Di app Android (WebView) Google melarang login di dalam WebView → login akan terbuka
+   di Chrome & tak kembali ke app sampai App Links (assetlinks + AAB baru) siap → tombol disembunyikan di app. */
+function isGoogleOnly(){
+  const p = (currentUser && currentUser.app_metadata && currentUser.app_metadata.providers) || [];
+  return p.includes('google') && !p.includes('email');   // akun Google murni → tak punya password Nuqto
+}
+async function authGoogle(){
+  const btn = document.getElementById('auth-google-btn');
+  btn.disabled = true; btn.style.opacity = '.6';
+  try{
+    const { error } = await sb.auth.signInWithOAuth({
+      provider: 'google',
+      options: { redirectTo: location.origin + '/', queryParams: { prompt: 'select_account' } }
+    });
+    if(error) throw error;      // berhasil → halaman pindah ke Google
+  }catch(e){
+    showToast('Gagal membuka login Google' + (e && e.message ? ': ' + e.message : ''));
+    btn.disabled = false; btn.style.opacity = '';
+  }
+}
+// kembali dari Google: token ada di #hash → pasang sesi, lalu bersihkan URL
+async function handleOAuthReturn(){
+  const h = location.hash || '';
+  if(!/access_token=|error_description=|error=/.test(h)) return;
+  const q = new URLSearchParams(h.slice(1));
+  try{ history.replaceState(null, '', location.pathname + location.search); }catch(e){}
+  if(q.get('error') || q.get('error_description')){
+    const msg = (q.get('error_description') || q.get('error') || '').replace(/\+/g, ' ');
+    setTimeout(() => showToast('Login Google gagal: ' + msg), 600);
+    return;
+  }
+  const access_token = q.get('access_token'), refresh_token = q.get('refresh_token');
+  if(access_token && refresh_token){
+    try{
+      const { error } = await sb.auth.setSession({ access_token, refresh_token });
+      if(error) throw error;
+      setTimeout(() => showToast('Berhasil masuk dengan Google ✓'), 600);
+    }catch(e){ setTimeout(() => showToast('Login Google gagal, coba lagi'), 600); }
+  }
+}
+
 function openAuth(){
   authTab('masuk');
+  document.getElementById('auth-google-wrap').style.display = isNativeApp() ? 'none' : '';
   document.getElementById('auth-name').value = '';
   document.getElementById('auth-email').value = '';
   const pw = document.getElementById('auth-password');
@@ -6955,6 +7033,7 @@ function updateClock(){
 
 async function initAuth(){
   bindOtpBoxes();
+  await handleOAuthReturn();   // kembali dari login Google (web)
   try{
     const { data } = await sb.auth.getSession();
     currentUser = (data && data.session && data.session.user) || null;
