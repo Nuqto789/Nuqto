@@ -836,6 +836,34 @@
   .qibla-info{ font-size:14px; line-height:1.6; color:var(--ink-2); max-width:280px; margin-bottom:16px; }
   .qibla-info b{ color:var(--maqom-deep); }
   .qibla-hint{ font-size:12.5px; color:var(--muted); margin-top:4px; }
+  /* ---- arah kiblat: desain baru (gaya D, lingkaran lembut) ---- */
+  #page-qibla{ background:#F6F8F5; }
+  .qb-wave{ position:absolute; top:0; left:0; right:0; width:100%; height:calc(48px + env(safe-area-inset-top, 0px)); z-index:0; pointer-events:none; }
+  #page-qibla .overlay-header{ position:relative; z-index:1; border-bottom:none; padding-top:calc(52px + env(safe-area-inset-top, 0px)); padding-bottom:8px; }
+  #page-qibla .back-btn{ width:40px; height:40px; background:#fff; border:none; box-shadow:0 4px 12px rgba(0,0,0,.12); }
+  #page-qibla .scroll-page{ position:relative; z-index:1; }
+  .qb-card{ background:#fff; border-radius:22px; box-shadow:0 8px 24px rgba(16,18,16,.07); }
+  .qb-stage{ position:relative; padding:20px 0 0; overflow:hidden; }
+  .qb-sky{ position:absolute; left:0; right:0; bottom:0; width:100%; height:120px; pointer-events:none; }
+  .qb-compass{ position:relative; width:min(290px, 78vw); aspect-ratio:1; margin:0 auto; z-index:1; }
+  .qb-compass svg{ width:100%; height:100%; display:block; }
+  #qb-rot{ transform-origin:150px 150px; transition:transform .15s ease-out; }
+  .qb-status{ position:relative; z-index:1; text-align:center; font-size:12.5px; font-weight:700; color:var(--muted); padding:10px 18px 16px; min-height:42px; line-height:1.45; }
+  .qb-status.ok{ color:var(--maqom); }
+  .qb-status.warn{ color:#B45309; font-weight:600; }
+  .qb-info{ display:flex; align-items:center; gap:12px; padding:14px; margin-top:14px; }
+  .qb-ic{ width:42px; height:42px; border-radius:50%; background:var(--soft-green); color:var(--maqom); display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .qb-tx{ flex:1; min-width:0; border-left:1px solid #E8ECE7; padding-left:12px; }
+  .qb-info b{ font-size:14.5px; font-weight:700; color:var(--ink); }
+  .qb-info b em{ font-style:normal; font-size:22px; font-weight:800; color:var(--maqom); }
+  .qb-tx small{ display:block; font-size:12px; color:var(--muted); margin-top:2px; line-height:1.45; }
+  .qb-btn{ width:100%; margin-top:14px; height:54px; border:none; border-radius:999px; background:linear-gradient(180deg,#1A5C43,#0E3626); color:#fff;
+    font-family:inherit; font-size:15.5px; font-weight:800; display:flex; align-items:center; justify-content:center; gap:10px; box-shadow:0 10px 22px rgba(14,54,38,.30); cursor:pointer; }
+  .qb-btn.on{ background:linear-gradient(180deg,#D4AC5A,#B08A3A); box-shadow:0 10px 22px rgba(176,138,58,.30); }
+  .qb-tips{ display:flex; gap:12px; align-items:center; padding:14px; margin-top:14px; background:#EEF7F1; box-shadow:none; border:1px solid #DCEBE2; color:var(--maqom); }
+  .qb-tips .qb-tx{ border-left-color:#CFE2D6; }
+  .qb-tips b{ display:block; font-size:14px; color:var(--maqom); }
+  .qb-tips small{ color:#5C6A62; }
   /* kartu darurat: radio pilihan nama */
   .sos-radio{ display:flex; align-items:center; gap:9px; font-size:13.5px; color:var(--ink-2); padding:9px 0; cursor:pointer; }
   .sos-radio input{ width:18px; height:18px; accent-color:#175038; flex-shrink:0; }
@@ -978,6 +1006,21 @@
     touch-action:manipulation; -webkit-tap-highlight-color:transparent;
   }
   .home-icon-btn:active{ transform:scale(.92); }
+  /* baris atas Beranda: jam sholat + lonceng, menempel saat digulir */
+  .home-topbar{ position:sticky; top:calc(-20px - env(safe-area-inset-top, 0px)); z-index:6; display:flex; align-items:center; gap:10px;
+    margin:calc(-20px - env(safe-area-inset-top, 0px)) -20px 12px;
+    padding:calc(12px + env(safe-area-inset-top, 0px)) 20px 10px;
+    transition:background-color .2s ease, box-shadow .2s ease; }
+  .home-topbar.stuck{ background-color:#0E3626; background-image:var(--starpat); background-size:80px 80px; box-shadow:0 6px 18px rgba(0,0,0,.18); }
+  .ht-brand{ flex:1; min-width:0; font-size:19px; font-weight:800; color:#fff; letter-spacing:-0.02em; opacity:0; transition:opacity .2s ease; }
+  .home-topbar.stuck .ht-brand{ opacity:1; }
+  .home-sholat{ display:flex; align-items:center; justify-content:center; gap:9px; height:44px; padding:0 22px; min-width:150px; border-radius:999px; border:none; flex-shrink:0;
+    background:var(--card); box-shadow:var(--shadow-soft); cursor:pointer; font-family:inherit; text-align:left;
+    touch-action:manipulation; -webkit-tap-highlight-color:transparent; transition:transform .2s ease; }
+  .home-sholat:active{ transform:scale(.96); }
+  .hs-txt b{ display:block; font-size:13.5px; font-weight:800; color:var(--ink-2); line-height:1.15; white-space:nowrap; }
+  .hs-txt small{ display:block; font-size:12px; font-weight:700; color:var(--maqom); line-height:1.25; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .home-sholat.now .hs-txt small{ color:#B8721E; }
   .notif-badge{
     position:absolute; top:-2px; right:-2px; min-width:18px; height:18px; padding:0 5px;
     border-radius:9px; background:#DC2626; color:#fff; font-size:11px; font-weight:800;
@@ -1172,16 +1215,22 @@
   <div class="scroll-page">
     <span id="home-clock" style="display:none;"></span>
 
+    <!-- baris atas Beranda: jam sholat + lonceng (menempel saat digulir) -->
+    <div class="home-topbar" id="home-topbar">
+      <div class="ht-brand">Nuqto</div>
+      <button class="home-sholat" onclick="openSholat()" aria-label="Jadwal sholat">
+        <span class="hs-txt"><b id="hs-name">Sholat --:--</b><small id="hs-cd">−00:00:00</small></span>
+      </button>
+      <button class="home-icon-btn" style="position:relative;" onclick="openNotifPanel()" aria-label="Notifikasi">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+        <span id="notif-badge" class="notif-badge" style="display:none;">0</span>
+      </button>
+    </div>
+
     <div class="home-header reveal">
       <div style="min-width:0;">
         <div class="home-greet">Assalamu'alaikum,</div>
         <div class="home-title">Selamat datang<br>di Nuqto</div>
-      </div>
-      <div class="home-actions">
-        <button class="home-icon-btn" style="position:relative;" onclick="openNotifPanel()" aria-label="Notifikasi">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
-          <span id="notif-badge" class="notif-badge" style="display:none;">0</span>
-        </button>
       </div>
     </div>
 
@@ -1660,31 +1709,52 @@
 
 <!-- ===================== OVERLAY : ARAH KIBLAT ===================== -->
 <div id="page-qibla" class="overlay-page">
+  <!-- hiasan atas: gelombang hijau -->
+  <svg class="qb-wave" viewBox="0 0 420 60" preserveAspectRatio="none" aria-hidden="true">
+    <defs><linearGradient id="qbhg" x1="0" x2="1"><stop offset="0" stop-color="#1A5C43"/><stop offset="1" stop-color="#0E3626"/></linearGradient></defs>
+    <path d="M0 0H420V34C360 18 300 52 210 46 130 40 70 18 0 38Z" fill="url(#qbhg)"/>
+  </svg>
   <div class="overlay-header">
     <button class="back-btn" onclick="closeQibla()">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
     </button>
-    <div class="font-display" style="font-size:19px; font-weight:700; flex:1;">Arah Kiblat</div>
+    <div class="font-display" style="font-size:21px; font-weight:800; flex:1;">Arah Kiblat</div>
+    <svg width="54" height="40" viewBox="-4 0 58 40" aria-hidden="true"><g fill="#175038" opacity=".85">
+      <rect x="0" y="10" width="3" height="30"/><path d="M-1 10l2.5-6 2.5 6z"/><rect x="47" y="10" width="3" height="30"/><path d="M46 10l2.5-6 2.5 6z"/>
+      <path d="M8 40V26c0-7 7-12 17-14 10 2 17 7 17 14v14z"/><rect x="24" y="5" width="2" height="8"/><rect x="6" y="31" width="38" height="9"/></g></svg>
   </div>
-  <div class="scroll-page" style="padding-top:10px;">
-    <div class="qibla-wrap">
-      <div class="qibla-compass">
-        <div class="qibla-dial">
-          <span class="dir n">U</span><span class="dir e">T</span><span class="dir s">S</span><span class="dir w">B</span>
-        </div>
-        <div id="qibla-needle" class="qibla-needle">
-          <svg width="240" height="240" viewBox="0 0 240 240">
-            <line x1="120" y1="120" x2="120" y2="46" stroke="#0E3626" stroke-width="4" stroke-linecap="round"/>
-            <polygon points="120,30 111,50 129,50" fill="#0E3626"/>
-            <rect x="112" y="26" width="16" height="13" rx="2" fill="#0E3626"/>
-            <rect x="115" y="29" width="10" height="7" fill="#BE9A46"/>
-            <circle cx="120" cy="120" r="7" fill="#BE9A46"/>
-          </svg>
-        </div>
-      </div>
-      <div id="qibla-info" class="qibla-info">Mengambil lokasi…</div>
-      <button id="qibla-enable" class="btn-primary maqom" style="display:none; max-width:240px;" onclick="enableCompass()">Aktifkan Kompas</button>
-      <div id="qibla-hint" class="qibla-hint" style="display:none;">Putar HP perlahan hingga Ka'bah tepat di atas — itu arah kiblat.</div>
+  <div class="scroll-page" style="padding-top:6px;">
+    <div class="qb-card qb-stage">
+      <svg class="qb-sky" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true">
+        <g fill="#CFE5D7">
+          <g transform="translate(60 120) scale(.8)" opacity=".55"><rect x="-46" y="-70" width="6" height="70"/><path d="M-48 -70l5-12 5 12z"/><rect x="40" y="-70" width="6" height="70"/><path d="M38 -70l5-12 5 12z"/><path d="M-32 0v-34c0-14 14-26 32-30 18 4 32 16 32 30V0z"/><rect x="-1.5" y="-76" width="3" height="14"/><rect x="-36" y="-24" width="72" height="24"/></g>
+          <g transform="translate(200 120) scale(1.25)" opacity=".8"><rect x="-46" y="-70" width="6" height="70"/><path d="M-48 -70l5-12 5 12z"/><rect x="40" y="-70" width="6" height="70"/><path d="M38 -70l5-12 5 12z"/><path d="M-32 0v-34c0-14 14-26 32-30 18 4 32 16 32 30V0z"/><rect x="-1.5" y="-76" width="3" height="14"/><rect x="-36" y="-24" width="72" height="24"/></g>
+          <g transform="translate(340 120) scale(.8)" opacity=".55"><rect x="-46" y="-70" width="6" height="70"/><path d="M-48 -70l5-12 5 12z"/><rect x="40" y="-70" width="6" height="70"/><path d="M38 -70l5-12 5 12z"/><path d="M-32 0v-34c0-14 14-26 32-30 18 4 32 16 32 30V0z"/><rect x="-1.5" y="-76" width="3" height="14"/><rect x="-36" y="-24" width="72" height="24"/></g>
+        </g>
+        <path d="M0 104C80 92 140 110 200 104S330 92 400 104V120H0Z" fill="#E3F0E7"/>
+      </svg>
+      <div class="qb-compass" id="qb-compass"></div>
+      <div class="qb-status" id="qibla-hint">Mengambil lokasi…</div>
+    </div>
+
+    <div class="qb-card qb-info">
+      <div class="qb-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M3 11 21 3l-8 18-2-8z"/></svg></div>
+      <div class="qb-tx" id="qibla-info"><b>Arah kiblat <em>—</em> dari Utara</b><small>Menghitung…</small></div>
+      <svg width="58" height="50" viewBox="0 0 64 56" aria-hidden="true">
+        <ellipse cx="32" cy="52" rx="28" ry="3.5" fill="#000" opacity=".12"/>
+        <path d="M8 18 32 26V54L8 46Z" fill="#15140F"/><path d="M32 26 56 18V46L32 54Z" fill="#26241C"/><path d="M8 18 32 8 56 18 32 26Z" fill="#3A372C"/>
+        <path d="M8 23 32 31V35.5L8 27.5Z" fill="#C9A24A"/><path d="M32 31 56 23V27.5L32 35.5Z" fill="#B48E3C"/><path d="M43 34 49 32V44L43 46Z" fill="#C9A24A"/>
+      </svg>
+    </div>
+
+    <button id="qibla-enable" class="qb-btn" onclick="enableCompass()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>
+      <span id="qibla-enable-t">Aktifkan Kompas</span>
+    </button>
+
+    <div class="qb-card qb-tips">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2Z"/><path d="M2 9h1M21 9h1M4.2 3.2l.8.8M19.8 3.2l-.8.8"/></svg>
+      <div class="qb-tx"><b>Tips</b><small>Pegang HP mendatar (layar menghadap ke atas) dan jauhkan dari benda logam atau magnet. Kalau arah terasa meleset, gerakkan HP membentuk angka 8.</small></div>
     </div>
   </div>
 </div>
@@ -4149,24 +4219,73 @@ function haversineKm(lat1, lng1, lat2, lng2){
   const a = Math.sin(dLat/2)**2 + Math.cos(lat1*toR)*Math.cos(lat2*toR)*Math.sin(dLng/2)**2;
   return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
 }
-function setNeedle(deg){ const n = document.getElementById('qibla-needle'); if(n) n.style.transform = 'rotate(' + deg + 'deg)'; }
+/* --- tampilan kompas (gaya D): piringan dibangun sekali, lalu hanya diputar --- */
+let _qbRot = 0, _qbHead = null;
+function qbBuild(){
+  const box = document.getElementById('qb-compass'); if(!box) return;
+  const C = 150, Q = qiblaDeg == null ? 0 : qiblaDeg;
+  const pt = (d, r) => { const a = (d - 90) * Math.PI / 180; return [(C + r * Math.cos(a)).toFixed(1), (C + r * Math.sin(a)).toFixed(1)]; };
+  let tk = '';
+  for(let d = 0; d < 360; d += 6){ const big = d % 30 === 0, [x1, y1] = pt(d, 132), [x2, y2] = pt(d, big ? 120 : 126);
+    tk += '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + (big ? '#5C7A69' : '#C9D6CE') + '" stroke-width="' + (big ? 2.2 : 1.4) + '" stroke-linecap="round"/>'; }
+  const lab = [[0, 'U', '#C0392B'], [90, 'T'], [180, 'S'], [270, 'B']].map(([d, t, col]) => { const [x, y] = pt(d, 104);
+    return '<text x="' + x + '" y="' + y + '" text-anchor="middle" dominant-baseline="central" transform="rotate(' + d + ' ' + x + ' ' + y + ')" font-size="19" font-weight="800" fill="' + (col || '#3E5A4B') + '" font-family="Plus Jakarta Sans,sans-serif">' + t + '</text>'; }).join('');
+  let arrow = '', kaaba = '';
+  if(qiblaDeg != null){
+    const [ax, ay] = pt(Q, 104), [h1x, h1y] = pt(Q - 5, 88), [h2x, h2y] = pt(Q + 5, 88), [sx, sy] = pt(Q, 90), [kx, ky] = pt(Q, 116);
+    arrow = '<line x1="150" y1="150" x2="' + sx + '" y2="' + sy + '" stroke="#175038" stroke-width="5" stroke-linecap="round"/><path d="M' + ax + ' ' + ay + 'L' + h1x + ' ' + h1y + 'L' + h2x + ' ' + h2y + 'Z" fill="#175038"/>';
+    kaaba = '<circle cx="' + kx + '" cy="' + ky + '" r="15" fill="#fff" stroke="#175038" stroke-width="2"/>' +
+      '<g transform="translate(' + kx + ' ' + ky + ') rotate(' + Q + ') scale(.8) translate(-12 -12)">' +
+      '<path d="M3 7 12 10V22L3 19Z" fill="#15140F"/><path d="M12 10 21 7V19L12 22Z" fill="#2A271E"/><path d="M3 7 12 4 21 7 12 10Z" fill="#3E3A2E"/>' +
+      '<path d="M3 9.2 12 12.2V13.8L3 10.8Z" fill="#D9B25F"/><path d="M12 12.2 21 9.2V10.8L12 13.8Z" fill="#C49B45"/></g>';
+  }
+  box.innerHTML = '<svg viewBox="0 0 300 300">' +
+    '<circle cx="150" cy="150" r="146" fill="#EEF5F0" id="qb-ring"/>' +
+    '<circle cx="150" cy="150" r="132" fill="#fff" stroke="#DCE9E1" stroke-width="2"/>' +
+    '<g id="qb-rot" style="transform:rotate(' + _qbRot + 'deg)">' + tk + lab + arrow + kaaba + '</g>' +
+    '<circle cx="150" cy="150" r="10" fill="#BE9A46" stroke="#fff" stroke-width="3"/>' +
+    '<path d="M150 8 143 20h14z" fill="#175038"/></svg>';
+}
+// putar piringan sesuai arah HP (h = derajat dari Utara). Jalur terpendek supaya tak berputar balik 360°.
+function qbHeading(h){
+  _qbHead = h;
+  const target = -h, d = ((target - _qbRot) % 360 + 540) % 360 - 180;
+  _qbRot += d;
+  const g = document.getElementById('qb-rot'); if(g) g.style.transform = 'rotate(' + _qbRot + 'deg)';
+  if(qiblaDeg == null) return;
+  const diff = ((qiblaDeg - h) % 360 + 540) % 360 - 180, ok = Math.abs(diff) <= 5;
+  const st = document.getElementById('qibla-hint');
+  st.className = 'qb-status' + (ok ? ' ok' : '');
+  st.textContent = ok ? '✓ Kamu sudah menghadap kiblat' : (diff > 0 ? 'Putar HP ke kanan ' : 'Putar HP ke kiri ') + Math.abs(Math.round(diff)) + '°';
+  const ring = document.getElementById('qb-ring'); if(ring) ring.setAttribute('fill', ok ? '#F3E3B5' : '#EEF5F0');
+}
+function setNeedle(){ /* kompatibilitas lama — tak dipakai lagi */ }
+function qbSetLocation(lat, lng, approx){
+  qiblaDeg = qiblaBearing(lat, lng);
+  const dist = haversineKm(lat, lng, 21.4225, 39.8262);
+  document.getElementById('qibla-info').innerHTML = '<b>Arah kiblat <em>' + Math.round(qiblaDeg) + '°</em> dari Utara</b>' +
+    '<small>± ' + Math.round(dist).toLocaleString('id-ID') + ' km ke Makkah' + (approx ? ' · perkiraan (lokasi terakhir)' : '') + '</small>';
+  qbBuild();
+  if(_qbHead != null) qbHeading(_qbHead);
+}
 function openQibla(){
   document.getElementById('page-qibla').classList.add('open');
-  const info = document.getElementById('qibla-info');
+  const st = document.getElementById('qibla-hint');
   const btn = document.getElementById('qibla-enable');
-  document.getElementById('qibla-hint').style.display = 'none';
-  btn.style.display = 'none';
-  info.textContent = 'Mengambil lokasi…';
-  if(!navigator.geolocation){ info.textContent = 'Perangkat tidak mendukung lokasi.'; return; }
+  btn.classList.remove('on'); document.getElementById('qibla-enable-t').textContent = 'Aktifkan Kompas';
+  _qbRot = 0; _qbHead = null;
+  // tampilkan langsung dari lokasi terakhir (atau Kairo), lalu perbarui dengan GPS
+  let last = null; try{ last = JSON.parse(localStorage.getItem('nuqto_last_coords') || 'null'); }catch(e){}
+  if(last && isFinite(last.lat)) qbSetLocation(last.lat, last.lng, true); else qbSetLocation(30.0444, 31.2357, true);
+  st.className = 'qb-status'; st.textContent = 'Mengambil lokasi…';
+  if(!navigator.geolocation){ st.className = 'qb-status warn'; st.textContent = 'Perangkat tidak mendukung lokasi. Arah dihitung dari lokasi terakhir / Kairo.'; return; }
   navigator.geolocation.getCurrentPosition(pos => {
     const lat = pos.coords.latitude, lng = pos.coords.longitude;
-    qiblaDeg = qiblaBearing(lat, lng);
-    const dist = haversineKm(lat, lng, 21.4225, 39.8262);
-    info.innerHTML = 'Arah kiblat <b>' + Math.round(qiblaDeg) + '°</b> dari Utara<br>± ' + Math.round(dist).toLocaleString('id-ID') + ' km ke Makkah';
-    setNeedle(qiblaDeg);
-    btn.style.display = '';
+    try{ localStorage.setItem('nuqto_last_coords', JSON.stringify({ lat, lng })); }catch(e){}
+    qbSetLocation(lat, lng, false);
+    if(_qbHead == null){ st.className = 'qb-status'; st.textContent = 'Tekan Aktifkan Kompas, lalu putar HP sampai panah menunjuk Ka\'bah'; }
   }, () => {
-    info.textContent = 'Gagal ambil lokasi. Izinkan akses lokasi lalu buka lagi.';
+    st.className = 'qb-status warn'; st.textContent = 'Gagal ambil lokasi. Arah dihitung dari lokasi terakhir / Kairo — izinkan akses lokasi agar akurat.';
   }, { enableHighAccuracy:true, timeout:10000 });
 }
 function closeQibla(){
@@ -4181,10 +4300,11 @@ function enableCompass(){
     const apply = (h) => {
       if(h == null || qiblaDeg == null) return;
       qiblaGotReading = true;
-      const hint = document.getElementById('qibla-hint');
-      if(hint) hint.style.display = '';
-      setNeedle(qiblaDeg - h);
+      qbHeading(h);
     };
+    // lepas pendengar lama dulu (tombol bisa ditekan lagi / "Coba Lagi")
+    if(qiblaAbsHandler) window.removeEventListener('deviceorientationabsolute', qiblaAbsHandler, true);
+    if(qiblaRelHandler) window.removeEventListener('deviceorientation', qiblaRelHandler, true);
     // Sumber ABSOLUTE (true north) — paling akurat untuk kiblat (mayoritas Android).
     qiblaAbsHandler = (e) => { if(typeof e.alpha === 'number') apply(360 - e.alpha); };
     // Event 'deviceorientation': iOS pakai webkitCompassHeading (akurat); Android HANYA dipakai kalau absolute,
@@ -4195,13 +4315,18 @@ function enableCompass(){
     };
     window.addEventListener('deviceorientationabsolute', qiblaAbsHandler, true);
     window.addEventListener('deviceorientation', qiblaRelHandler, true);
-    document.getElementById('qibla-enable').style.display = 'none';
+    document.getElementById('qibla-enable').classList.add('on');
+    document.getElementById('qibla-enable-t').textContent = 'Kompas Aktif';
+    const st0 = document.getElementById('qibla-hint'); st0.className = 'qb-status'; st0.textContent = 'Membaca kompas…';
     // HP tanpa kompas absolut / tanpa magnetometer → beri tahu, jangan tampilkan arah yang salah.
     clearTimeout(qiblaSensorTimer);
     qiblaSensorTimer = setTimeout(() => {
-      if(!qiblaGotReading){
-        const info = document.getElementById('qibla-info');
-        if(info && qiblaDeg != null){ info.innerHTML += '<br><span style="color:#b45309;">Kompas HP ini tidak akurat/tidak ada. Kalibrasi dengan menggerakkan HP membentuk angka 8, atau tetap gunakan arah <b>' + Math.round(qiblaDeg) + '°</b> dari Utara secara manual.</span>'; }
+      if(!qiblaGotReading && qiblaDeg != null){
+        const st = document.getElementById('qibla-hint');
+        st.className = 'qb-status warn';
+        st.innerHTML = 'Kompas HP ini tidak akurat/tidak ada. Kalibrasi dengan menggerakkan HP membentuk angka 8, atau gunakan arah <b>' + Math.round(qiblaDeg) + '°</b> dari Utara (U di atas) secara manual.';
+        document.getElementById('qibla-enable').classList.remove('on');
+        document.getElementById('qibla-enable-t').textContent = 'Coba Lagi';
       }
     }, 2800);
   };
@@ -4626,6 +4751,7 @@ async function loadSholat(){
   });
   try{
     const c = await getCoords();
+    if(c){ try{ localStorage.setItem('nuqto_last_coords', JSON.stringify(c)); _hsNext = null; }catch(e){} }  // dipakai jam sholat Beranda
     const lat = c ? c.lat : 30.0444, lng = c ? c.lng : 31.2357;
     const tzName = (Intl.DateTimeFormat().resolvedOptions().timeZone) || 'Africa/Cairo';
     const tzOff = -new Date().getTimezoneOffset()/60;
@@ -4677,6 +4803,63 @@ function renderSholat(prayers){
   if(sholatTimer) clearInterval(sholatTimer);
   sholatTimer = setInterval(tick, 1000);
 }
+
+/* ---------- jam sholat di Beranda (sejajar lonceng, hitung mundur, tetap tampil saat digulir) ----------
+   Dihitung lokal (offline) dari lokasi terakhir yang tersimpan; default Kairo. */
+let _hsTimer = null, _hsNext = null;
+function _hsCoords(){
+  try{ const c = JSON.parse(localStorage.getItem('nuqto_last_coords') || 'null'); if(c && isFinite(c.lat) && isFinite(c.lng)) return c; }catch(e){}
+  return { lat:30.0444, lng:31.2357 };
+}
+function _hsCompute(){
+  const c = _hsCoords();
+  const tzName = (Intl.DateTimeFormat().resolvedOptions().timeZone) || 'Africa/Cairo';
+  const m = sholatMethod(tzName);
+  const now = new Date(), list = [];
+  for(let k = 0; k < 2; k++){                       // hari ini + besok (setelah Isya → Subuh besok)
+    const d = new Date(now); d.setDate(now.getDate() + k);
+    const t = computeSholat(d, c.lat, c.lng, -d.getTimezoneOffset() / 60, m.fajr, m.isha, 1);
+    [['Subuh', t.Fajr], ['Dzuhur', t.Dhuhr], ['Ashar', t.Asr], ['Maghrib', t.Maghrib], ['Isya', t.Isha]].forEach(([n, hm]) => {
+      const a = hm.split(':'); const at = new Date(d); at.setHours(+a[0], +a[1], 0, 0);
+      list.push({ n, hm, at });
+    });
+  }
+  _hsNext = list.find(p => p.at > now) || list[list.length - 1];
+}
+function _hsTick(){
+  const home = document.getElementById('page-home');
+  if(!home || !home.classList.contains('active')) return;
+  const now = new Date();
+  if(!_hsNext || _hsNext.at <= now) _hsCompute();
+  const diff = Math.max(0, Math.floor((_hsNext.at - now) / 1000));
+  const p2 = x => String(x).padStart(2, '0');
+  document.getElementById('hs-name').textContent = _hsNext.n + ' ' + _hsNext.hm;
+  document.getElementById('hs-cd').textContent = '−' + p2(Math.floor(diff / 3600)) + ':' + p2(Math.floor(diff % 3600 / 60)) + ':' + p2(diff % 60);
+  document.querySelector('.home-sholat').classList.toggle('now', diff < 15 * 60);   // < 15 menit: warna emas
+}
+function startHomeSholat(){
+  if(!document.getElementById('hs-name')) return;
+  _hsCompute(); _hsTick();
+  if(!_hsTimer) _hsTimer = setInterval(_hsTick, 1000);
+  // perbarui lokasi diam-diam hanya jika izin lokasi sudah pernah diberikan (tanpa memunculkan pertanyaan izin)
+  try{
+    if(navigator.permissions && navigator.geolocation) navigator.permissions.query({ name:'geolocation' }).then(s => {
+      if(s.state !== 'granted') return;
+      navigator.geolocation.getCurrentPosition(p => {
+        try{ localStorage.setItem('nuqto_last_coords', JSON.stringify({ lat:p.coords.latitude, lng:p.coords.longitude })); }catch(e){}
+        _hsNext = null; _hsTick();
+      }, () => {}, { timeout:8000, maximumAge:3600000 });
+    }).catch(() => {});
+  }catch(e){}
+  // bar atas dapat latar hijau saat konten digulir di bawahnya
+  const sp = document.querySelector('#page-home .scroll-page'), bar = document.getElementById('home-topbar');
+  if(sp && bar && !sp._hsBound){
+    sp._hsBound = true;
+    sp.addEventListener('scroll', () => bar.classList.toggle('stuck', sp.scrollTop > 8), { passive:true });
+  }
+}
+setTimeout(startHomeSholat, 0);
+document.addEventListener('visibilitychange', () => { if(document.visibilityState === 'visible'){ _hsNext = null; _hsTick(); } });
 
 /* ---------- AZAN otomatis (WEB/PWA) saat app DIBUKA & waktu shalat masuk ----------
    Di app native, azan diputar via suara notifikasi channel 'nuqto_azan' (bunyi walau tertutup). */
