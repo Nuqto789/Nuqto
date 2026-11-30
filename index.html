@@ -4254,8 +4254,17 @@ async function loadNextHadithSection(){
   }
 }
 
-/* ===================== NIAGA — KURS MATA UANG (API gratis, tanpa key) ===================== */
-const KURS_API = 'https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/';
+/* ===================== NIAGA — KURS MATA UANG (API gratis, tanpa key) =====================
+   Offline-first: tabel kurs (basis USD) disimpan di localStorage, jadi hitungan tetap jalan tanpa internet.
+   Saat online: diperbarui otomatis di latar (buka app, buka Kurs, sinyal kembali, tiap 30 menit) tanpa refresh. */
+const KURS_URLS = [
+  'https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/usd.json',
+  'https://latest.currency-api.pages.dev/v1/currencies/usd.json'
+];
+const KURS_KEY = 'nuqto_kurs_v1';
+const KURS_STALE_MS = 30 * 60 * 1000;
+// cadangan bawaan (dipakai hanya jika belum pernah online sama sekali)
+const KURS_BAWAAN = { date:'2026-11-30', fetchedAt:0, bawaan:true, rates:{"idr":18395.247,"egp":54.644778,"sar":3.75,"usd":1,"eur":0.91605229,"myr":4.1216385,"aed":3.6725,"try":50.808993,"gbp":0.76462747,"sgd":1.2902235,"jpy":159.67151,"qar":3.64,"kwd":0.31223691,"cny":6.6545122} };
 const KURS_LIST = [
   ['idr','Rupiah Indonesia (IDR)'], ['egp','Pound Mesir (EGP)'], ['sar','Riyal Saudi (SAR)'],
   ['usd','Dolar AS (USD)'], ['eur','Euro (EUR)'], ['myr','Ringgit Malaysia (MYR)'],
@@ -4263,7 +4272,56 @@ const KURS_LIST = [
   ['sgd','Dolar Singapura (SGD)'], ['jpy','Yen Jepang (JPY)'], ['qar','Riyal Qatar (QAR)'],
   ['kwd','Dinar Kuwait (KWD)'], ['cny','Yuan Tiongkok (CNY)']
 ];
-let _kursRates = null, _kursBase = null, _kursDate = '';
+let _kurs = (() => {
+  try{
+    const s = JSON.parse(localStorage.getItem(KURS_KEY) || 'null');
+    if(s && s.rates && s.rates.usd === 1) return s;
+  }catch(e){}
+  return KURS_BAWAAN;
+})();
+let _kursFetching = null;
+
+async function refreshKurs(force){
+  if(navigator.onLine === false) return false;
+  if(!force && _kurs.fetchedAt && Date.now() - _kurs.fetchedAt < KURS_STALE_MS) return false;
+  if(_kursFetching) return _kursFetching;
+  _kursFetching = (async () => {
+    for(const url of KURS_URLS){
+      try{
+        const res = await fetch(url, { cache:'no-store' });
+        if(!res.ok) continue;
+        const data = await res.json();
+        const r = data && data.usd;
+        if(!r || typeof r.idr !== 'number' || typeof r.egp !== 'number') continue;
+        // simpan hanya mata uang yang dipakai supaya ringan
+        const rates = {};
+        KURS_LIST.forEach(c => { if(typeof r[c[0]] === 'number') rates[c[0]] = r[c[0]]; });
+        rates.usd = 1;
+        _kurs = { date:data.date || '', fetchedAt:Date.now(), rates };
+        try{ localStorage.setItem(KURS_KEY, JSON.stringify(_kurs)); }catch(e){}
+        if(document.getElementById('page-niaga').classList.contains('open')) hitungKurs();
+        return true;
+      }catch(e){}
+    }
+    return false;
+  })();
+  try{ return await _kursFetching; } finally { _kursFetching = null; }
+}
+function _kursTgl(){
+  const bln = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+  if(_kurs.fetchedAt){
+    const d = new Date(_kurs.fetchedAt);
+    return d.getDate() + ' ' + bln[d.getMonth()] + ' ' + d.getFullYear() + ', ' + String(d.getHours()).padStart(2,'0') + '.' + String(d.getMinutes()).padStart(2,'0');
+  }
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(_kurs.date || '');
+  return m ? (+m[3]) + ' ' + bln[+m[2] - 1] + ' ' + m[1] : (_kurs.date || '');
+}
+// perbarui otomatis tanpa refresh halaman
+window.addEventListener('online', () => refreshKurs(true));
+window.addEventListener('offline', () => { if(document.getElementById('page-niaga')?.classList.contains('open')) hitungKurs(); });
+document.addEventListener('visibilitychange', () => { if(document.visibilityState === 'visible') refreshKurs(); });
+setInterval(() => refreshKurs(), KURS_STALE_MS);
+setTimeout(() => refreshKurs(), 4000);   // isi cache saat app dibuka, supaya siap dipakai offline nanti
 
 function openNiaga(){
   document.getElementById('page-niaga').classList.add('open');
@@ -4274,6 +4332,7 @@ function openNiaga(){
     from.value = 'idr'; to.value = 'egp';
   }
   hitungKurs();
+  refreshKurs();
 }
 function closeNiaga(){ document.getElementById('page-niaga').classList.remove('open'); }
 function tukarKurs(){
@@ -4283,32 +4342,24 @@ function tukarKurs(){
 function formatKurs(n){
   if(!isFinite(n)) return '-';
   if(n >= 100) return n.toLocaleString('id-ID', { maximumFractionDigits: 0 });
+  if(n > 0 && n < 1) return n.toLocaleString('id-ID', { maximumSignificantDigits: 4 });
   return n.toLocaleString('id-ID', { maximumFractionDigits: 4 });
 }
-async function loadKursBase(base){
-  if(_kursBase === base && _kursRates) return _kursRates;
-  const res = await fetch(KURS_API + base + '.json');
-  if(!res.ok) throw new Error('kurs');
-  const data = await res.json();
-  _kursRates = data[base] || {};
-  _kursBase = base;
-  _kursDate = data.date || '';
-  return _kursRates;
-}
-async function hitungKurs(){
+// hitung langsung dari tabel tersimpan (basis USD) — tidak butuh internet
+function hitungKurs(){
   const from = document.getElementById('kurs-from').value;
   const to = document.getElementById('kurs-to').value;
   const amount = parseFloat(document.getElementById('kurs-amount').value) || 0;
   const resEl = document.getElementById('kurs-result');
   const noteEl = document.getElementById('kurs-note');
-  resEl.textContent = 'Menghitung…';
-  try{
-    const rates = await loadKursBase(from);
-    const rate = rates[to];
-    if(rate == null){ resEl.textContent = 'Kurs tidak tersedia'; noteEl.textContent = ''; return; }
-    resEl.textContent = formatKurs(amount * rate) + ' ' + to.toUpperCase();
-    noteEl.textContent = '1 ' + from.toUpperCase() + ' = ' + formatKurs(rate) + ' ' + to.toUpperCase() + (_kursDate ? ' · diperbarui ' + _kursDate : '');
-  }catch(e){ resEl.textContent = 'Gagal memuat kurs'; noteEl.textContent = 'Cek koneksi lalu coba lagi.'; }
+  const r = _kurs.rates;
+  if(r[from] == null || r[to] == null){ resEl.textContent = 'Kurs tidak tersedia'; noteEl.textContent = ''; return; }
+  const rate = r[to] / r[from];
+  resEl.textContent = formatKurs(amount * rate) + ' ' + to.toUpperCase();
+  const offline = navigator.onLine === false;
+  const asal = _kurs.bawaan ? 'kurs bawaan aplikasi ' + _kursTgl() : 'diperbarui ' + _kursTgl();
+  noteEl.textContent = '1 ' + from.toUpperCase() + ' = ' + formatKurs(rate) + ' ' + to.toUpperCase() + ' · ' +
+    (offline ? 'Offline — memakai ' + asal.replace('diperbarui ', 'kurs tersimpan ') + '. Akan diperbarui otomatis saat ada internet.' : asal);
 }
 function closeSholat(){
   document.getElementById('page-sholat').classList.remove('open');
