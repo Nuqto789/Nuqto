@@ -117,7 +117,8 @@ h2{font:italic 500 clamp(2.4rem,10vw,3.3rem)/1.05 var(--hd); color:var(--navy)}
 .dinding span{display:block; color:var(--muted); font-size:.85rem}
 .penutup{padding:110px 0 220px}
 .penutup .nama2{font:400 3.6rem/1.1 var(--sc); color:var(--navy); margin-top:26px}
-.kredit{margin-top:30px; font-size:.82rem; color:var(--muted)}
+.kredit{margin-top:34px; font-size:1.05rem; line-height:1.7; color:var(--ink)}
+.kredit a{font-weight:500}
 
 /* video lagu */
 .video{margin:26px auto 0; padding:8px; border-radius:22px}
@@ -128,6 +129,8 @@ h2{font:italic 500 clamp(2.4rem,10vw,3.3rem)/1.05 var(--hd); color:var(--navy)}
 .musik.ada{display:grid}
 .musik svg{width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round}
 .musik.main svg{animation:putar 6s linear infinite}
+.musik.muat svg{animation:putar .9s linear infinite; opacity:.55}
+.musik.muat::after{display:none}
 .musik:not(.main)::after{content:""; position:absolute; top:50%; left:20%; width:60%; height:1.8px; background:currentColor; transform:rotate(-45deg); border-radius:2px}
 
 .js .rv{opacity:0; transform:translateY(30px); filter:blur(6px); transition:opacity .9s, transform .9s cubic-bezier(.2,.7,.2,1), filter .9s}
@@ -307,7 +310,11 @@ h2{font:italic 500 clamp(2.4rem,10vw,3.3rem)/1.05 var(--hd); color:var(--navy)}
   var lagu=$('lagu'), musik=$('musik');
   lagu.addEventListener('loadedmetadata',function(){ if(lagu.currentTime<MULAI) lagu.currentTime=MULAI; });
   lagu.addEventListener('timeupdate',function(){ if(lagu.currentTime<MULAI-0.5) lagu.currentTime=MULAI; });
-  function putar(){ var p=lagu.play(); if(p&&p.then)p.then(function(){musik.classList.add('ada','main')}).catch(function(){}); }
+  try{ lagu.load(); }catch(e){}  // mulai unduh lagu sejak halaman dibuka
+  function putar(){ musik.classList.add('ada','muat'); var p=lagu.play(); if(p&&p.catch)p.catch(function(){musik.classList.remove('muat')}); }
+  lagu.addEventListener('playing',function(){ musik.classList.remove('muat'); musik.classList.add('main'); });
+  lagu.addEventListener('waiting',function(){ musik.classList.add('muat'); });
+  lagu.addEventListener('pause',function(){ musik.classList.remove('main','muat'); });
   lagu.addEventListener('canplay',function(){musik.classList.add('ada')});
   lagu.addEventListener('error',function(){musik.classList.remove('ada')});
   musik.addEventListener('click',function(){ if(lagu.paused){putar()}else{lagu.pause(); musik.classList.remove('main')} });
