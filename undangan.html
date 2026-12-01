@@ -48,7 +48,7 @@ a{color:var(--navy)}
 @keyframes tumbuh{from{opacity:0; transform:scale(.2)}to{opacity:1; transform:none}}
 
 /* kelopak berjatuhan */
-.kelopak{position:fixed; inset:0; pointer-events:none; z-index:45; overflow:hidden}
+.kelopak{position:fixed; inset:0; pointer-events:none; z-index:55; overflow:hidden}
 .kelopak i{position:absolute; top:-30px; display:block; border-radius:60% 0 60% 0; opacity:.85; animation:jatuh linear infinite}
 @keyframes jatuh{0%{transform:translate(0,-5vh) rotate(0)}25%{transform:translate(18px,25vh) rotate(90deg)}50%{transform:translate(-14px,55vh) rotate(180deg)}75%{transform:translate(16px,85vh) rotate(270deg)}100%{transform:translate(-8px,112vh) rotate(360deg)}}
 
@@ -325,24 +325,34 @@ h2{font:italic 500 clamp(2.4rem,10vw,3.3rem)/1.05 var(--hd); color:var(--navy)}
 
   $('buka').addEventListener('click',function(){
     putar();
+    if(!rm){ kelopak(60,true); setTimeout(function(){kelopak(8,false)},2500); }
     $('cover').classList.add('open'); document.body.classList.remove('lock'); window.scrollTo(0,0);
     setTimeout(function(){$('cover').style.display='none'},1400);
   });
 
   // Kelopak putih dan biru berjatuhan
-  if(!rm){
-    var warna=['#ffffff','#fbf6ec','#c6d4ef','#a9bde6','#ffffff'];
-    for(var i=0;i<16;i++){
-      var k=document.createElement('i'), s=7+Math.random()*8;
+  var warna=['#ffffff','#fbf6ec','#c6d4ef','#a9bde6','#ffffff','#8fa9d9'];
+  function kelopak(jumlah,hujan){
+    for(var i=0;i<jumlah;i++){
+      var k=document.createElement('i'), s=(hujan?9:7)+Math.random()*9;
       k.style.left=(Math.random()*100)+'%';
       k.style.width=s+'px'; k.style.height=(s*1.3)+'px';
       k.style.background=warna[i%warna.length];
       k.style.boxShadow='0 0 0 .5px rgba(60,76,116,.12)';
-      k.style.animationDuration=(10+Math.random()*9)+'s';
-      k.style.animationDelay=(-Math.random()*18)+'s';
+      if(hujan){
+        // hujan kelopak sekali saat undangan dibuka, lalu hilang
+        k.style.animationDuration=(3.5+Math.random()*3)+'s';
+        k.style.animationDelay=(Math.random()*1.2)+'s';
+        k.style.animationIterationCount='1';
+        k.addEventListener('animationend',function(){this.remove()});
+      }else{
+        k.style.animationDuration=(10+Math.random()*9)+'s';
+        k.style.animationDelay=(-Math.random()*18)+'s';
+      }
       $('kelopak').appendChild(k);
     }
   }
+  if(!rm) kelopak(10,false);
 
   var T=new Date('2027-02-20T09:00:00+07:00').getTime();
   function tick(){

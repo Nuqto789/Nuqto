@@ -30,6 +30,12 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
+  // audio/video dari domain lain (mis. lagu undangan di R2): biarkan browser streaming langsung,
+  // jangan dicegat SW — kalau lewat SW, HP menunggu lama sebelum lagu bisa diputar
+  if ((req.destination === 'audio' || req.destination === 'video') && url.origin !== self.location.origin) {
+    return;
+  }
+
   // kurs mata uang: jangan lewat cache SW — halaman menyimpan kurs sendiri (offline) & butuh data terbaru saat online
   if (url.pathname.includes('/currency-api') || url.hostname.includes('currency-api')) {
     return;
