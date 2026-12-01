@@ -5447,10 +5447,25 @@ function isGoogleOnly(){
   const p = (currentUser && currentUser.app_metadata && currentUser.app_metadata.providers) || [];
   return p.includes('google') && !p.includes('email');   // akun Google murni → tak punya password Nuqto
 }
+// app Android baru (v1.0.3+) punya plugin App → login Google lewat Chrome lalu kembali via App Link /app-login
+function canGoogleInApp(){ return !!(window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App); }
 async function authGoogle(){
   const btn = document.getElementById('auth-google-btn');
   btn.disabled = true; btn.style.opacity = '.6';
   try{
+    if(isNativeApp()){
+      // Google melarang login di WebView → buka di Chrome; selesai login Chrome membuka https://nuqto.my.id/app-login
+      // yang ditangkap Android (App Link) → app menerima token lewat appUrlOpen.
+      const { data, error } = await sb.auth.signInWithOAuth({
+        provider: 'google',
+        options: { redirectTo: 'https://nuqto.my.id/app-login', skipBrowserRedirect: true, queryParams: { prompt: 'select_account' } }
+      });
+      if(error || !data || !data.url) throw (error || new Error('URL login kosong'));
+      showToast('Lanjutkan login di Chrome, lalu kamu akan kembali ke Nuqto');
+      location.href = data.url;   // Capacitor membuka domain luar (accounts/supabase) di Chrome (pola YallaMart)
+      setTimeout(() => { btn.disabled = false; btn.style.opacity = ''; }, 2500);
+      return;
+    }
     const { error } = await sb.auth.signInWithOAuth({
       provider: 'google',
       options: { redirectTo: location.origin + '/', queryParams: { prompt: 'select_account' } }
@@ -5460,6 +5475,31 @@ async function authGoogle(){
     showToast('Gagal membuka login Google' + (e && e.message ? ': ' + e.message : ''));
     btn.disabled = false; btn.style.opacity = '';
   }
+}
+// token dari link https://nuqto.my.id/app-login#access_token=… (atau ?access_token=… dari halaman cadangan)
+async function handleAppLoginUrl(url){
+  if(!url || url.indexOf('/app-login') < 0) return;
+  let params = null;
+  try{ const u = new URL(url); params = new URLSearchParams(u.hash ? u.hash.slice(1) : u.search.slice(1)); }catch(e){ return; }
+  if(params.get('error') || params.get('error_description')){
+    showToast('Login Google dibatalkan'); return;
+  }
+  const access_token = params.get('access_token'), refresh_token = params.get('refresh_token');
+  if(!access_token || !refresh_token) return;
+  try{
+    const { error } = await sb.auth.setSession({ access_token, refresh_token });
+    if(error) throw error;
+    closeAuth();
+    showToast('Berhasil masuk dengan Google ✓');
+  }catch(e){ showToast('Login Google gagal, coba lagi'); }
+}
+let _appLinksBound = false;
+function setupAppLinks(){
+  if(_appLinksBound || !isNativeApp() || !canGoogleInApp()) return;
+  _appLinksBound = true;
+  const App = window.Capacitor.Plugins.App;
+  try{ App.addListener('appUrlOpen', ev => handleAppLoginUrl(ev && ev.url)); }catch(e){}
+  try{ if(App.getLaunchUrl) App.getLaunchUrl().then(r => handleAppLoginUrl(r && r.url)).catch(() => {}); }catch(e){}
 }
 // kembali dari Google: token ada di #hash → pasang sesi, lalu bersihkan URL
 async function handleOAuthReturn(){
@@ -5484,7 +5524,8 @@ async function handleOAuthReturn(){
 
 function openAuth(){
   authTab('masuk');
-  document.getElementById('auth-google-wrap').style.display = isNativeApp() ? 'none' : '';
+  // app lama (v1.0.2, tanpa plugin App) → sembunyikan tombol Google (login tak bisa kembali ke app)
+  document.getElementById('auth-google-wrap').style.display = (isNativeApp() && !canGoogleInApp()) ? 'none' : '';
   document.getElementById('auth-name').value = '';
   document.getElementById('auth-email').value = '';
   const pw = document.getElementById('auth-password');
@@ -7043,6 +7084,7 @@ function updateClock(){
 async function initAuth(){
   bindOtpBoxes();
   await handleOAuthReturn();   // kembali dari login Google (web)
+  setupAppLinks();             // kembali dari login Google (app Android, lewat App Link /app-login)
   try{
     const { data } = await sb.auth.getSession();
     currentUser = (data && data.session && data.session.user) || null;
