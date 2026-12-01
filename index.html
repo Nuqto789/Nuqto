@@ -729,15 +729,17 @@
   /* ---- al-quran: mushaf madinah + balik halaman seperti buku ---- */
   #page-surah{ background:#EFE9DA; }
   .mq-book{ flex:1; position:relative; overflow:hidden; perspective:2600px; touch-action:pan-y; user-select:none; -webkit-user-select:none; }
-  .mq-sheet{ position:absolute; inset:0; transform-style:preserve-3d; transform-origin:right center; will-change:transform; }
-  .mq-sheet.anim{ transition:transform .75s cubic-bezier(.4,.1,.25,1); }
-  .mq-face{ position:absolute; inset:0; backface-visibility:hidden; -webkit-backface-visibility:hidden; background:#FBF7EC; overflow:hidden; }
-  .mq-face.front{ padding:10px 10px calc(10px + env(safe-area-inset-bottom,0px)); }
-  .mq-face.back{ transform:rotateY(180deg); background:linear-gradient(90deg,#F3ECDA 0%,#FBF7EC 18%); }
-  .mq-shade{ position:absolute; inset:0; pointer-events:none; opacity:0; background:linear-gradient(90deg,rgba(0,0,0,0) 0%,rgba(0,0,0,.10) 55%,rgba(0,0,0,.28) 100%); }
-  .mq-face.back .mq-shade{ background:linear-gradient(270deg,rgba(0,0,0,0),rgba(0,0,0,.18)); }
-  .mq-sheet.anim .mq-shade, .mq-ushade.anim{ transition:opacity .75s cubic-bezier(.4,.1,.25,1); }
-  .mq-ushade{ position:absolute; inset:0; pointer-events:none; opacity:0; z-index:2; background:linear-gradient(90deg,rgba(0,0,0,.25),rgba(0,0,0,.05) 70%,rgba(0,0,0,0)); }
+  /* lembaran kertas (page curl 2D): halaman, punggung kertas (flap), bayangan sejajar lipatan */
+  .mq-pg{ position:absolute; inset:0; background:#FBF7EC; }
+  .mq-pg-in{ position:absolute; inset:0; padding:10px 10px calc(10px + env(safe-area-inset-bottom,0px)); overflow:hidden; }
+  .mq-flap{ position:absolute; left:0; top:0; transform-origin:0 0; z-index:5; display:none; pointer-events:none; overflow:hidden;
+    background:linear-gradient(90deg,#EFE6CF,#FBF6EA 40%,#F4ECD8); }
+  .mq-strip{ position:absolute; left:0; top:0; transform-origin:0 0; pointer-events:none; display:none; }
+  .mq-strip.cast{ z-index:2; background:linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,.30) 50%, rgba(0,0,0,0) 50%); }
+  .mq-strip.topsh{ z-index:4; background:linear-gradient(to bottom, rgba(0,0,0,0) 50%, rgba(0,0,0,.18) 50%, rgba(0,0,0,0) 100%); }
+  .mq-flap-shade, .mq-flap-shine{ position:absolute; left:0; top:0; transform-origin:0 0; pointer-events:none; }
+  .mq-flap-shade{ background:linear-gradient(to bottom, rgba(255,255,255,0) 0%, rgba(120,95,40,.10) 30%, rgba(0,0,0,.22) 50%, rgba(0,0,0,0) 50%); }
+  .mq-flap-shine{ background:linear-gradient(to bottom, rgba(255,255,255,0) 10%, rgba(255,255,255,.55) 32%, rgba(255,255,255,0) 46%, rgba(0,0,0,0) 50%); mix-blend-mode:screen; }
   .mq-spine{ position:absolute; top:0; bottom:0; right:0; width:10px; z-index:15; pointer-events:none; background:linear-gradient(270deg,rgba(0,0,0,.18),rgba(0,0,0,0)); }
   .mq-frame{ border:1.5px solid var(--gold); border-radius:6px; padding:10px 10px 8px; height:100%; display:flex; flex-direction:column;
     box-shadow:inset 0 0 0 4px #FBF7EC, inset 0 0 0 5px rgba(190,154,70,.45); }
@@ -1748,7 +1750,6 @@
     </div>
   </div>
   <div id="surah-body" class="mq-book">
-    <div class="mq-ushade" id="mq-ushade"></div>
     <div class="mq-spine"></div>
   </div>
 </div>
@@ -4280,66 +4281,136 @@ function mqFit(face){
     if(max && !special){ box.style.width = Math.min(W, max * fs / 20 / 0.985).toFixed(1) + 'px'; box.style.alignSelf = 'center'; }
   }
   box.style.fontSize = fs.toFixed(2) + 'px';
+  // ukur hasil SEBENARNYA: di HP dgn "Ukuran font" Android diperbesar, WebView merender huruf lebih besar
+  // dari hitungan → kecilkan bertahap sampai 15 baris muat (tinggi) & tiap baris tak melebihi lebar.
+  const lns = [...box.querySelectorAll('.mq-ln')];
+  const over = () => box.scrollHeight > box.clientHeight + 1 || lns.some(l => l.scrollWidth > l.clientWidth + 1);
+  for(let i = 0; i < 25 && over(); i++){ fs *= 0.96; box.style.fontSize = fs.toFixed(2) + 'px'; }
+}
+// font halaman mushaf kadang baru benar-benar terpakai sesaat setelah tampil → ukur ulang sekali lagi
+function mqRefit(face){ mqFit(face); setTimeout(() => mqFit(face), 350); }
+/* --- lembaran kertas melengkung (page curl 2D) ---
+   Punggung buku di KANAN. Halaman berikut: sudut KIRI lembaran diangkat & dilipat ke kanan.
+   Sudut C ditarik ke titik P → garis lipat = sumbu C–P. Bagian sisi C dihapus dari lembaran atas
+   (clip-path) dan digambar sebagai punggung kertas (flap) hasil pencerminan terhadap garis lipat. */
+function mqBook(){ return document.getElementById('surah-body'); }
+function mqDims(){ const b = mqBook(); return { W: b.clientWidth, H: b.clientHeight }; }
+let _mqFx = null, _mqTop = null, _mqUnder = null;
+function mqFx(){
+  const b = mqBook();
+  if(_mqFx && _mqFx.flap.parentNode === b) return _mqFx;
+  const flap = document.createElement('div'); flap.className = 'mq-flap';
+  flap.innerHTML = '<div class="mq-flap-shade"></div><div class="mq-flap-shine"></div>';
+  const cast = document.createElement('div'); cast.className = 'mq-strip cast';
+  const topsh = document.createElement('div'); topsh.className = 'mq-strip topsh';
+  b.append(cast, topsh, flap);
+  _mqFx = { flap, cast, topsh };
+  return _mqFx;
 }
 function mqSheet(p){
   if(MQ.sheets[p] || p < 1 || p > 604) return MQ.sheets[p];
-  const book = document.getElementById('surah-body');
   const s = document.createElement('div');
-  s.className = 'mq-sheet'; s.dataset.page = p;
-  s.innerHTML = '<div class="mq-face front"><div class="mq-loading">Memuat halaman ' + p + '…</div><div class="mq-shade"></div></div>' +
-                '<div class="mq-face back"><div class="mq-shade"></div></div>';
-  book.appendChild(s);
+  s.className = 'mq-pg'; s.dataset.page = p;
+  s.innerHTML = '<div class="mq-pg-in"><div class="mq-loading">Memuat halaman ' + p + '…</div></div>';
+  mqBook().appendChild(s);
   MQ.sheets[p] = s;
+  const f = s.querySelector('.mq-pg-in');
   const load = () => mqPage(p).then(v => {
     if(MQ.sheets[p] !== s) return;
-    const f = s.querySelector('.front');
-    f.innerHTML = mqBuild(p, v) + '<div class="mq-shade"></div>';
-    mqFit(f);
+    f.innerHTML = mqBuild(p, v);
+    mqRefit(f);
   }).catch(() => {
-    const f = s.querySelector('.front');
-    f.innerHTML = '<div class="mq-loading">Gagal memuat halaman. Cek koneksi lalu ketuk di sini untuk coba lagi.</div><div class="mq-shade"></div>';
-    f.querySelector('.mq-loading').onclick = ev => { ev.stopPropagation(); f.innerHTML = '<div class="mq-loading">Memuat halaman ' + p + '…</div><div class="mq-shade"></div>'; load(); };
+    f.innerHTML = '<div class="mq-loading">Gagal memuat halaman. Cek koneksi lalu ketuk di sini untuk coba lagi.</div>';
+    f.querySelector('.mq-loading').onclick = ev => { ev.stopPropagation(); f.innerHTML = '<div class="mq-loading">Memuat halaman ' + p + '…</div>'; load(); };
   });
   load();
   return s;
 }
-function mqAngle(s, deg){
-  s.style.transform = 'rotateY(' + deg + 'deg)';
-  s.querySelector('.front .mq-shade').style.opacity = deg < 90 ? deg / 90 : 0;
-  s.querySelector('.back .mq-shade').style.opacity = deg >= 90 ? (180 - deg) / 90 : 0;
-  document.getElementById('mq-ushade').style.opacity = deg > 0 ? (1 - deg / 180) : 0;
+const _mqPoly = pts => 'polygon(' + pts.map(q => q[0].toFixed(1) + 'px ' + q[1].toFixed(1) + 'px').join(',') + ')';
+// persegi halaman ∩ setengah-bidang (X−M)·n ≥ 0 (side 1) / < 0 (side −1)
+function _mqClip(W, H, M, n, side){
+  const r = [[0, 0], [W, 0], [W, H], [0, H]], out = [];
+  const f = q => side * ((q[0] - M[0]) * n[0] + (q[1] - M[1]) * n[1]);
+  for(let i = 0; i < 4; i++){
+    const a = r[i], b = r[(i + 1) % 4], fa = f(a), fb = f(b);
+    if(fa >= 0) out.push(a);
+    if((fa >= 0) !== (fb >= 0)){ const t = fa / (fa - fb); out.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]); }
+  }
+  return out;
 }
-// tumpukan: halaman aktif di atas, berikutnya di bawahnya, sebelumnya sudah terbalik (tersembunyi)
+// strip gradien sejajar garis lipat (sumbu-y lokal = arah n)
+function _mqStrip(el, M, n, S, Ld){
+  el.style.width = (2 * Ld) + 'px'; el.style.height = (2 * S) + 'px';
+  el.style.transform = `matrix(${-n[1]},${n[0]},${n[0]},${n[1]},${M[0]},${M[1]}) translate(${-Ld}px,${-S}px)`;
+}
+function mqDraw(P, C){
+  const { W, H } = mqDims(), fx = mqFx();
+  const v = [P[0] - C[0], P[1] - C[1]], len = Math.hypot(v[0], v[1]);
+  if(len < 0.5 || !_mqTop){ mqReset(); return; }
+  const n = [v[0] / len, v[1] / len], M = [(C[0] + P[0]) / 2, (C[1] + P[1]) / 2];
+  const keep = _mqClip(W, H, M, n, 1), fold = _mqClip(W, H, M, n, -1);
+  _mqTop.style.clipPath = keep.length >= 3 ? _mqPoly(keep) : 'polygon(0 0,0 0,0 0)';
+  const d = [-n[1], n[0]], a = d[0] * d[0] - d[1] * d[1], b = 2 * d[0] * d[1], e = d[1] * d[1] - d[0] * d[0];
+  const tx = M[0] - (a * M[0] + b * M[1]), ty = M[1] - (b * M[0] + e * M[1]);
+  fx.flap.style.display = fold.length >= 3 ? 'block' : 'none';
+  fx.flap.style.width = W + 'px'; fx.flap.style.height = H + 'px';
+  fx.flap.style.transform = `matrix(${a},${b},${b},${e},${tx},${ty})`;
+  fx.flap.style.clipPath = _mqPoly(fold);
+  const diag = Math.hypot(W, H), prog = Math.min(1, len / (2 * W)), S = Math.max(18, Math.min(70, len * 0.22));
+  _mqStrip(fx.flap.querySelector('.mq-flap-shade'), M, n, S, diag);
+  _mqStrip(fx.flap.querySelector('.mq-flap-shine'), M, n, S * 2.2, diag);
+  _mqStrip(fx.cast, M, n, S * 1.4, diag); fx.cast.style.opacity = (0.35 + 0.65 * (1 - prog)).toFixed(2); fx.cast.style.display = 'block';
+  _mqStrip(fx.topsh, M, n, S * 0.8, diag); fx.topsh.style.opacity = (1 - prog * 0.6).toFixed(2); fx.topsh.style.display = 'block';
+}
+function mqReset(){
+  const fx = mqFx();
+  fx.flap.style.display = 'none'; fx.cast.style.display = 'none'; fx.topsh.style.display = 'none';
+  if(_mqTop) _mqTop.style.clipPath = '';
+}
+// lipatan tak boleh "merobek" punggung buku → P dijaga dalam lingkaran dari titik-titik punggung
+function mqClampP(P, C){
+  const { W, H } = mqDims();
+  const near = [W, C[1]], far = [W, C[1] === 0 ? H : 0], R1 = W, R2 = Math.hypot(W, H);
+  let q = P.slice(), dx = q[0] - near[0], dy = q[1] - near[1], dd = Math.hypot(dx, dy);
+  if(dd > R1) q = [near[0] + dx / dd * R1, near[1] + dy / dd * R1];
+  dx = q[0] - far[0]; dy = q[1] - far[1]; dd = Math.hypot(dx, dy);
+  if(dd > R2) q = [far[0] + dx / dd * R2, far[1] + dy / dd * R2];
+  return q;
+}
+function mqStack(topP, underP){
+  Object.values(MQ.sheets).forEach(s => { s.style.zIndex = 0; s.style.visibility = 'hidden'; s.style.clipPath = ''; });
+  _mqTop = MQ.sheets[topP] || null; _mqUnder = MQ.sheets[underP] || null;
+  if(_mqUnder){ _mqUnder.style.zIndex = 1; _mqUnder.style.visibility = 'visible'; }
+  if(_mqTop){ _mqTop.style.zIndex = 3; _mqTop.style.visibility = 'visible'; }
+}
 function mqLayout(){
   [MQ.cur - 1, MQ.cur, MQ.cur + 1].forEach(mqSheet);
-  Object.keys(MQ.sheets).map(Number).forEach(p => {
-    const s = MQ.sheets[p];
-    if(Math.abs(p - MQ.cur) > 1){ s.remove(); delete MQ.sheets[p]; return; }
-    s.classList.remove('anim');
-    s.style.zIndex = p === MQ.cur ? 3 : p === MQ.cur + 1 ? 1 : 4;
-    mqAngle(s, p < MQ.cur ? 180 : 0);
-    s.style.visibility = p < MQ.cur ? 'hidden' : 'visible';
-  });
-  const us = document.getElementById('mq-ushade');
-  us.classList.remove('anim'); us.style.opacity = 0;
+  Object.keys(MQ.sheets).map(Number).forEach(p => { if(Math.abs(p - MQ.cur) > 1){ MQ.sheets[p].remove(); delete MQ.sheets[p]; } });
+  mqStack(MQ.cur, MQ.cur + 1); mqReset();
   mqTitle();
 }
-function mqAnimate(s, deg, done){
-  MQ.busy = true;
-  s.style.visibility = 'visible';
-  s.classList.add('anim'); document.getElementById('mq-ushade').classList.add('anim');
-  requestAnimationFrame(() => requestAnimationFrame(() => mqAngle(s, deg)));
-  setTimeout(() => { MQ.busy = false; done && done(); }, 800);
+// animasi titik P (dengan sedikit lengkungan naik, seperti tangan membalik kertas)
+function mqAnimate(C, from, to, ms, lift, done){
+  MQ.busy = true; const t0 = performance.now();
+  const ease = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+  (function step(now){
+    const t = Math.min(1, (now - t0) / ms), k = ease(t);
+    mqDraw(mqClampP([from[0] + (to[0] - from[0]) * k, from[1] + (to[1] - from[1]) * k - Math.sin(Math.PI * k) * lift], C), C);
+    if(t < 1) requestAnimationFrame(step); else { MQ.busy = false; done && done(); }
+  })(performance.now());
 }
 function mqNext(){
   if(MQ.busy || MQ.cur >= 604 || !MQ.sheets[MQ.cur]) return;
-  mqAnimate(MQ.sheets[MQ.cur], 180, () => { MQ.cur++; mqLayout(); });
+  const { W, H } = mqDims(), C = [0, H];
+  mqStack(MQ.cur, MQ.cur + 1);
+  mqAnimate(C, [0, H], [2 * W, H], 900, H * 0.18, () => { MQ.cur++; mqLayout(); });
 }
 function mqPrev(){
   if(MQ.busy || MQ.cur <= 1 || !MQ.sheets[MQ.cur - 1]) return;
-  const s = MQ.sheets[MQ.cur - 1];
-  s.style.zIndex = 4; s.style.visibility = 'visible';
-  mqAnimate(s, 0, () => { MQ.cur--; mqLayout(); });
+  const { W, H } = mqDims(), C = [0, H];
+  mqStack(MQ.cur - 1, MQ.cur);               // halaman sebelumnya kembali menutupi halaman sekarang
+  mqDraw(mqClampP([2 * W, H], C), C);
+  mqAnimate(C, [2 * W, H], [0, H], 900, H * 0.18, () => { MQ.cur--; mqLayout(); });
 }
 function mqTitle(){
   const p = MQ.cur;
@@ -4352,36 +4423,42 @@ function mqTitle(){
 }
 function mqBind(){
   if(MQ.bound) return; MQ.bound = true;
-  const book = document.getElementById('surah-body');
-  book.addEventListener('pointerdown', e => { if(!MQ.busy) MQ.drag = { x0:e.clientX, mode:null, s:null, t:0 }; });
+  const book = mqBook();
+  const pos = e => { const r = book.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  book.addEventListener('pointerdown', e => { if(!MQ.busy){ const [x, y] = pos(e); MQ.drag = { x0:x, y0:y, mode:null }; } });
   book.addEventListener('pointermove', e => {
-    const d = MQ.drag; if(!d) return;
-    const dx = e.clientX - d.x0, W = book.clientWidth;
-    if(!d.mode){
-      if(Math.abs(dx) < 10) return;
-      if(dx > 0 && MQ.cur < 604 && MQ.sheets[MQ.cur]){ d.mode = 'next'; d.s = MQ.sheets[MQ.cur]; }
-      else if(dx < 0 && MQ.cur > 1 && MQ.sheets[MQ.cur - 1]){ d.mode = 'prev'; d.s = MQ.sheets[MQ.cur - 1]; d.s.style.zIndex = 4; d.s.style.visibility = 'visible'; }
+    const g = MQ.drag; if(!g) return;
+    const [x, y] = pos(e), { W, H } = mqDims();
+    if(!g.mode){
+      if(Math.abs(x - g.x0) < 10) return;
+      g.C = [0, g.y0 < H / 2 ? 0 : H];                  // sudut atas / bawah sesuai posisi jari
+      if(x > g.x0 && MQ.cur < 604 && MQ.sheets[MQ.cur]){ g.mode = 'next'; mqStack(MQ.cur, MQ.cur + 1); }
+      else if(x < g.x0 && MQ.cur > 1 && MQ.sheets[MQ.cur - 1]){ g.mode = 'prev'; mqStack(MQ.cur - 1, MQ.cur); }
       else { MQ.drag = null; return; }
       try{ book.setPointerCapture(e.pointerId); }catch(_){}
-      d.s.classList.remove('anim'); document.getElementById('mq-ushade').classList.remove('anim');
     }
-    d.t = Math.min(1, Math.abs(dx) / (W * 0.85));
-    mqAngle(d.s, d.mode === 'next' ? d.t * 180 : 180 - d.t * 180);
+    // next: jari = ujung kertas yang diangkat; prev: kertas datang dari kanan & ditarik ke kiri
+    const P = g.mode === 'next' ? [Math.max(0, x - g.x0 + Math.min(g.x0, 40)), y] : [Math.max(0, 2 * W - (g.x0 - x) * 2), y];
+    g.P = mqClampP(P, g.C); mqDraw(g.P, g.C);
   });
-  book.addEventListener('pointerup', e => {
-    const d = MQ.drag; if(!d) return; MQ.drag = null;
-    if(!d.mode){                                         // ketukan: kiri = berikutnya, kanan = sebelumnya
-      const x = e.clientX - book.getBoundingClientRect().left;
-      if(x < book.clientWidth * 0.3) mqNext();
-      else if(x > book.clientWidth * 0.7) mqPrev();
+  const end = e => {
+    const g = MQ.drag; if(!g) return; MQ.drag = null;
+    const { W } = mqDims();
+    if(!g.mode){                                          // ketukan: kiri = berikutnya, kanan = sebelumnya
+      if(g.x0 < W * 0.3) mqNext(); else if(g.x0 > W * 0.7) mqPrev();
       return;
     }
-    const ok = d.t > 0.3;
-    if(d.mode === 'next') mqAnimate(d.s, ok ? 180 : 0, () => { if(ok) MQ.cur++; mqLayout(); });
-    else mqAnimate(d.s, ok ? 0 : 180, () => { if(ok) MQ.cur--; mqLayout(); });
-  });
+    if(!g.P){ mqLayout(); return; }
+    const flipped = g.P[0] > W * 0.55;                    // lewat ~setengah → lembaran terbalik
+    mqAnimate(g.C, g.P, flipped ? [2 * W, g.C[1]] : [0, g.C[1]], 420, 0, () => {
+      if(g.mode === 'next' && flipped) MQ.cur++;
+      if(g.mode === 'prev' && !flipped) MQ.cur--;
+      mqLayout();
+    });
+  };
+  book.addEventListener('pointerup', end);
   book.addEventListener('pointercancel', () => { if(MQ.drag){ MQ.drag = null; mqLayout(); } });
-  window.addEventListener('resize', () => book.querySelectorAll('.mq-face.front').forEach(mqFit));
+  window.addEventListener('resize', () => book.querySelectorAll('.mq-pg-in').forEach(mqFit));
 }
 function mqOpenPage(p){
   MQ.cur = Math.min(604, Math.max(1, p || 1));
