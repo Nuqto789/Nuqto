@@ -95,6 +95,24 @@ h2{font-size:clamp(2.4rem,10vw,3.4rem); font-style:italic}
 .penutup h2{font-size:clamp(3rem,15vw,5rem)}
 .kredit{margin-top:30px; font-size:.82rem; color:var(--muted)}
 
+/* FOTO PASANGAN */
+.foto{position:relative; overflow:visible; width:min(100%,380px); margin:38px auto 0; padding:10px; border-radius:200px 200px 26px 26px}
+.foto::after{content:""; position:absolute; inset:-1px; border-radius:inherit; padding:1px; background:linear-gradient(160deg,#fff3d6,var(--gold2) 40%,transparent 70%,var(--gold)); -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0); -webkit-mask-composite:xor; mask-composite:exclude; pointer-events:none}
+.foto .bingkai{overflow:hidden; border-radius:190px 190px 18px 18px; aspect-ratio:720/834; background:#111}
+.foto img{display:block; width:100%; height:100%; object-fit:cover; animation:zoom 18s ease-in-out infinite alternate}
+@keyframes zoom{from{transform:scale(1)}to{transform:scale(1.08) translateY(-1.5%)}}
+.foto .bunga1,.foto .bunga2{position:absolute; width:74px; height:74px; --sw:2; overflow:visible; filter:drop-shadow(0 0 10px rgba(217,189,138,.6)); animation:putar 40s linear infinite; z-index:1}
+.foto .bunga1{top:30px; left:-26px}.foto .bunga2{bottom:-24px; right:-22px; width:58px; height:58px; animation-direction:reverse}
+.kutip{font:italic 500 1.35rem/1.45 var(--hd); color:var(--ink); max-width:30ch; margin:30px auto 0}
+.kutip small{display:block; margin-top:8px; font:400 .8rem var(--bd); letter-spacing:.2em; text-transform:uppercase; color:var(--gold)}
+
+/* TOMBOL LAGU */
+.musik{position:fixed; right:18px; bottom:calc(18px + env(safe-area-inset-bottom,0px)); z-index:40; width:52px; height:52px; border-radius:50%; display:none; place-items:center; cursor:pointer; color:var(--gold); border:1px solid var(--line)}
+.musik.ada{display:grid}
+.musik svg{width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round}
+.musik.main svg{animation:putar 6s linear infinite}
+.musik:not(.main)::before{content:""; position:absolute; inset:auto; top:50%; left:20%; width:60%; height:1.8px; background:currentColor; transform:rotate(-45deg); border-radius:2px; opacity:1}
+
 section{position:relative}
 .fl{position:absolute; width:min(62vw,300px); aspect-ratio:1; pointer-events:none; overflow:visible; filter:drop-shadow(0 0 10px rgba(217,189,138,.35)); transform-origin:var(--ox,0%) var(--oy,0%); animation:goyang 9s ease-in-out infinite alternate}
 .fl.tl{top:0; left:-22px}
@@ -136,6 +154,10 @@ section{position:relative}
 </svg>
 
 
+<!-- Lagu: taruh file lagu-undangan.mp3 di folder yang sama. Kalau file tidak ada, tombolnya tidak muncul. -->
+<audio id="lagu" src="lagu-undangan.mp3" loop preload="auto"></audio>
+<button class="musik glass" id="musik" type="button" aria-label="Putar atau hentikan lagu"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/><path d="M12 3a9 9 0 0 1 9 9"/></svg></button>
+
 <div class="cover" id="cover">
   <svg class="fl tl" viewBox="0 0 260 260" aria-hidden="true"><use href="#karangan"/></svg>
   <svg class="fl br" viewBox="0 0 260 260" aria-hidden="true"><use href="#karangan"/></svg>
@@ -165,6 +187,17 @@ section{position:relative}
       <div class="glass rv"><svg class="ic" viewBox="0 0 100 100" aria-hidden="true"><use href="#bunga"/></svg><h3>Fahmi</h3><p>Mempelai pria</p></div>
       <div class="glass rv"><svg class="ic" viewBox="0 0 100 100" aria-hidden="true"><use href="#bunga"/></svg><h3>Hayya</h3><p>Mempelai wanita</p></div>
     </div>
+  </section>
+
+  <section>
+    <div class="gar"><svg class="gl" viewBox="0 0 100 100" aria-hidden="true"><use href="#bunga"/></svg></div>
+    <h2 class="rv">Kami berdua</h2>
+    <div class="foto glass rv">
+      <svg class="bunga1" viewBox="0 0 100 100" aria-hidden="true"><use href="#bunga"/></svg>
+      <svg class="bunga2" viewBox="0 0 100 100" aria-hidden="true"><use href="#bunga"/></svg>
+      <div class="bingkai"><img src="img/pasangan.jpg" alt="Fahmi dan Hayya" width="720" height="834" loading="lazy"></div>
+    </div>
+    <p class="kutip rv">"Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya."<small>QS. Ar-Rum: 21</small></p>
   </section>
 
   <section>
@@ -221,7 +254,21 @@ section{position:relative}
   if(q)$('tamu').textContent=q.slice(0,40);
   var rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
+  // Lagu: mulai saat undangan dibuka (browser hanya mengizinkan suara setelah ada sentuhan)
+  var lagu=$('lagu'), musik=$('musik');
+  function putar(){ var p=lagu.play(); if(p&&p.then)p.then(function(){musik.classList.add('ada','main')}).catch(function(){}); }
+  lagu.addEventListener('canplay',function(){musik.classList.add('ada')});
+  lagu.addEventListener('error',function(){musik.classList.remove('ada')});
+  musik.addEventListener('click',function(){
+    if(lagu.paused){putar()}else{lagu.pause(); musik.classList.remove('main')}
+  });
+  document.addEventListener('visibilitychange',function(){
+    if(document.hidden&&!lagu.paused){lagu.pause(); musik.classList.remove('main'); lagu.dataset.jeda='1'}
+    else if(!document.hidden&&lagu.dataset.jeda){delete lagu.dataset.jeda; putar()}
+  });
+
   $('buka').addEventListener('click',function(){
+    putar();
     $('cover').classList.add('open'); document.body.classList.remove('lock'); window.scrollTo(0,0);
     setTimeout(function(){$('cover').style.display='none'},1400);
   });
