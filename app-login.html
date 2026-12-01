@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Kembali ke Nuqto</title>
+<style>
+  *{ box-sizing:border-box; }
+  body{ margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center; padding:24px;
+    font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif; background:#0E3626; color:#fff; text-align:center; }
+  .card{ max-width:360px; width:100%; }
+  .logo{ width:72px; height:72px; border-radius:20px; margin:0 auto 18px; background:#fff url('https://pub-ba64decb48ad4940bbb5c68f90bd597e.r2.dev/Foto%20icon%20aplikasi/IMG_20260807_215745_363.jpg') center/cover; }
+  h1{ font-size:20px; margin:0 0 8px; }
+  p{ font-size:14px; line-height:1.55; color:#CFE5D7; margin:0 0 22px; }
+  a.btn{ display:block; padding:15px; border-radius:14px; font-weight:800; font-size:15px; text-decoration:none; margin-bottom:10px; }
+  .pri{ background:#D9B25F; color:#1C1B17; }
+  .sec{ background:rgba(255,255,255,.1); color:#fff; }
+</style>
+</head>
+<body>
+<!-- Halaman cadangan: biasanya Android langsung membuka app Nuqto (App Link) dan halaman ini tak terlihat.
+     Kalau terbuka di browser, tombol di bawah meneruskan sesi login ke app (intent) atau ke versi web. -->
+<div class="card">
+  <div class="logo"></div>
+  <h1 id="t">Login berhasil</h1>
+  <p id="d">Ketuk tombol di bawah untuk kembali ke aplikasi Nuqto.</p>
+  <a class="btn pri" id="open-app" href="#">Buka aplikasi Nuqto</a>
+  <a class="btn sec" id="open-web" href="/">Lanjut di browser</a>
+</div>
+<script>
+(function(){
+  var hash = location.hash ? location.hash.slice(1) : '';
+  var q = new URLSearchParams(hash);
+  if(q.get('error') || q.get('error_description')){
+    document.getElementById('t').textContent = 'Login dibatalkan';
+    document.getElementById('d').textContent = (q.get('error_description') || q.get('error') || '').replace(/\+/g, ' ');
+  }
+  // token dipindah ke query (bagian # dipakai format intent Android)
+  var intent = 'intent://nuqto.my.id/app-login?' + hash +
+    '#Intent;scheme=https;package=id.my.nuqto.app;S.browser_fallback_url=' + encodeURIComponent(location.origin + '/' + (hash ? '#' + hash : '')) + ';end';
+  document.getElementById('open-app').href = intent;
+  document.getElementById('open-web').href = '/' + (hash ? '#' + hash : '');
+  if(/Android/i.test(navigator.userAgent) && hash && !q.get('error')){ setTimeout(function(){ location.href = intent; }, 300); }
+})();
+</script>
+</body>
+</html>
