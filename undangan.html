@@ -119,6 +119,10 @@ h2{font:italic 500 clamp(2.4rem,10vw,3.3rem)/1.05 var(--hd); color:var(--navy)}
 .penutup .nama2{font:400 3.6rem/1.1 var(--sc); color:var(--navy); margin-top:26px}
 .kredit{margin-top:30px; font-size:.82rem; color:var(--muted)}
 
+/* video lagu */
+.video{margin:26px auto 0; padding:8px; border-radius:22px}
+.video iframe,.video #yt{display:block; width:100%; aspect-ratio:16/9; min-height:200px; border:0; border-radius:16px}
+
 /* tombol lagu */
 .musik{position:fixed; right:18px; bottom:calc(18px + env(safe-area-inset-bottom,0px)); z-index:48; width:52px; height:52px; border-radius:50%; display:none; place-items:center; cursor:pointer; color:var(--navy); border:1px solid var(--line)}
 .musik.ada{display:grid}
@@ -199,8 +203,7 @@ h2{font:italic 500 clamp(2.4rem,10vw,3.3rem)/1.05 var(--hd); color:var(--navy)}
 </defs>
 </svg>
 
-<!-- Lagu: taruh file lagu-undangan.mp3 di folder yang sama. Kalau file tidak ada, tombolnya tidak muncul. -->
-<audio id="lagu" src="lagu-undangan.mp3" loop preload="auto"></audio>
+<audio id="lagu" src="https://pub-9dd2194675504a8c9d0f67fd0ce3aa67.r2.dev/buat%20portopolio/Maher%20Zain%20%E2%80%93%20Baraka%20Allahu%20Lakuma%20%7C%20Official%20Lyric%20Video%20%7C%20%D9%85%D8%A7%D9%87%D8%B1%20%D8%B2%D9%8A%D9%86%20-%20%D8%A8%D8%A7%D8%B1%D9%83%20%D8%A7%D9%84%D9%84%D9%87%E2%80%A6.m4a" loop preload="auto"></audio>
 <button class="musik kartu" id="musik" type="button" aria-label="Putar atau hentikan lagu"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/><path d="M12 3a9 9 0 0 1 9 9"/></svg></button>
 
 <div class="kelopak" id="kelopak" aria-hidden="true"></div>
@@ -242,6 +245,7 @@ h2{font:italic 500 clamp(2.4rem,10vw,3.3rem)/1.05 var(--hd); color:var(--navy)}
     </div>
     <p class="kutip rv">"Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya."<small>QS. Ar-Rum: 21</small></p>
   </section>
+
 
   <section>
     <div class="pemisah"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#kecil"/></svg></div>
@@ -298,8 +302,11 @@ h2{font:italic 500 clamp(2.4rem,10vw,3.3rem)/1.05 var(--hd); color:var(--navy)}
   if(q)$('tamu').textContent=q.slice(0,40);
   var rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
-  // Lagu: mulai saat undangan dibuka (browser hanya mengizinkan suara setelah ada sentuhan)
+  // Lagu: mulai di detik MULAI saat undangan dibuka
+  var MULAI=0;
   var lagu=$('lagu'), musik=$('musik');
+  lagu.addEventListener('loadedmetadata',function(){ if(lagu.currentTime<MULAI) lagu.currentTime=MULAI; });
+  lagu.addEventListener('timeupdate',function(){ if(lagu.currentTime<MULAI-0.5) lagu.currentTime=MULAI; });
   function putar(){ var p=lagu.play(); if(p&&p.then)p.then(function(){musik.classList.add('ada','main')}).catch(function(){}); }
   lagu.addEventListener('canplay',function(){musik.classList.add('ada')});
   lagu.addEventListener('error',function(){musik.classList.remove('ada')});
