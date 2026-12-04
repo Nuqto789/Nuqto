@@ -219,7 +219,7 @@
   /* ---- splash screen ---- */
   #splash-screen{
     position:fixed; inset:0; z-index:3000;
-    background-color:#0E3626; background-image:var(--starpat); background-size:80px 80px;
+    background-color:#0E3626; background-image:var(--starpat); background-size:120px 96px;
     display:flex; flex-direction:column; align-items:center;
     transition:opacity .6s ease, visibility .6s ease;
   }
@@ -600,7 +600,7 @@
   /* ---- tentang nuqto (fullscreen) ---- */
   .about-hero{
     position:relative; color:#fff;
-    background-color:#0E3626; background-image:var(--starpat); background-size:80px 80px;
+    background-color:#0E3626; background-image:var(--starpat); background-size:120px 96px;
     padding:calc(env(safe-area-inset-top,0px) + 16px) 22px 22px;
   }
   .about-back{
@@ -640,18 +640,16 @@
   }
   .about-quote b{ display:block; font-style:normal; font-weight:800; font-size:19px; color:var(--maqom); margin-top:14px; letter-spacing:-0.01em; }
   .about-h{ font-size:19px; font-weight:800; color:var(--ink); letter-spacing:-0.01em; margin:34px 0 6px; }
+  /* kartu pengembang: latar hijau bermotif + foto bulat berbingkai emas + nama + peran */
   .about-dev{
-    display:flex; align-items:center; gap:14px; margin-top:16px; padding:20px;
-    border-radius:18px; color:#fff; box-shadow:0 12px 26px rgba(14,54,38,0.22);
-    background-color:#0E3626; background-image:var(--starpat); background-size:80px 80px;
+    display:flex; flex-direction:column; align-items:center; text-align:center; margin-top:18px; padding:24px 18px 22px;
+    border-radius:20px; color:#fff; box-shadow:0 12px 26px rgba(14,54,38,0.22);
+    background-color:#0E3626; background-image:var(--starpat); background-size:120px 96px;
   }
-  .about-dev-avatar{
-    width:52px; height:52px; border-radius:50%; flex-shrink:0;
-    background:linear-gradient(135deg,#D4AC5A,#BE9A46); color:#0E3626;
-    display:flex; align-items:center; justify-content:center; font-weight:800; font-size:20px;
-  }
-  .about-dev-name{ font-size:17px; font-weight:800; }
-  .about-dev-role{ font-size:12.5px; color:rgba(233,242,236,0.85); margin-top:3px; }
+  .about-dev-photo{ width:112px; height:112px; border-radius:50%; object-fit:cover; display:block;
+    border:3px solid #0E3626; box-shadow:0 0 0 2.5px #D9B25F, 0 10px 24px rgba(0,0,0,.35); }
+  .about-dev-name{ margin-top:14px; font-size:18px; font-weight:800; color:#fff; letter-spacing:-0.01em; }
+  .about-dev-role{ margin-top:4px; font-size:13px; font-weight:700; color:#F3D88C; }
 
   /* ---- iklan pop-up ---- */
   .ad-backdrop{ position:fixed; inset:0; z-index:1100; display:none; align-items:center; justify-content:center; padding:28px; background:rgba(15,14,11,0.62); }
@@ -1049,9 +1047,9 @@
   .action-toast-btn:active{ opacity:.85; }
 
   /* ================= HOME REDESIGN (premium / iOS) ================= */
-    :root{ --starpat:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='80'%20height='80'%3E%3Cg%20fill='none'%20stroke='%23ffffff'%20stroke-opacity='0.10'%20stroke-width='1'%3E%3Crect%20x='22'%20y='22'%20width='36'%20height='36'/%3E%3Crect%20x='22'%20y='22'%20width='36'%20height='36'%20transform='rotate(45%2040%2040)'/%3E%3Crect%20x='30'%20y='30'%20width='20'%20height='20'/%3E%3Crect%20x='30'%20y='30'%20width='20'%20height='20'%20transform='rotate(45%2040%2040)'/%3E%3Ccircle%20cx='40'%20cy='40'%20r='3.5'/%3E%3Crect%20x='-18'%20y='-18'%20width='36'%20height='36'/%3E%3Crect%20x='-18'%20y='-18'%20width='36'%20height='36'%20transform='rotate(45%200%200)'/%3E%3Crect%20x='62'%20y='-18'%20width='36'%20height='36'/%3E%3Crect%20x='62'%20y='-18'%20width='36'%20height='36'%20transform='rotate(45%2080%200)'/%3E%3Crect%20x='-18'%20y='62'%20width='36'%20height='36'/%3E%3Crect%20x='-18'%20y='62'%20width='36'%20height='36'%20transform='rotate(45%200%2080)'/%3E%3Crect%20x='62'%20y='62'%20width='36'%20height='36'/%3E%3Crect%20x='62'%20y='62'%20width='36'%20height='36'%20transform='rotate(45%2080%2080)'/%3E%3C/g%3E%3C/svg%3E"); }
+    :root{ --starpat:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'120'%20height%3D'96'%20viewBox%3D'0%200%20120%2096'%3E%3Cg%20fill%3D'none'%20stroke%3D'%23D9B25F'%20stroke-opacity%3D'.24'%20stroke-width%3D'1.3'%20stroke-linecap%3D'round'%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D'M0%2048C20%2020%2040%2020%2060%2048S100%2076%20120%2048'%2F%3E%3Cpath%20d%3D'M30%2030c-2-12%206-20%2014-22'%2F%3E%3Cpath%20d%3D'M90%2066c2%2012-6%2020-14%2022'%2F%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D'M60%2048c6-6%2014-6%2018-2'%2F%3E%3Cpath%20d%3D'M60%2048c-6%206-14%206-18%202'%2F%3E%0A%20%20%20%20%3C%2Fg%3E%0A%20%20%20%20%3Cg%20fill%3D'%23D9B25F'%20fill-opacity%3D'.10'%20stroke%3D'%23D9B25F'%20stroke-opacity%3D'.26'%20stroke-width%3D'1'%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D'M30.0%2030.0Q32.2%2021.1%2025.5%2016.8Q22.8%2024.3%2030.0%2030.0Z'%2F%3E%3Cpath%20d%3D'M30.0%2030.0Q38.0%2030.0%2039.9%2023.2Q32.9%2022.6%2030.0%2030.0Z'%2F%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D'M90.0%2066.0Q87.7%2074.9%2094.4%2079.3Q97.2%2071.7%2090.0%2066.0Z'%2F%3E%3Cpath%20d%3D'M90.0%2066.0Q82.0%2065.5%2079.7%2072.2Q86.7%2073.3%2090.0%2066.0Z'%2F%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D'M44.0%209.0Q49.0%2013.0%2053.0%209.0Q49.0%205.0%2044.0%209.0Z'%2F%3E%3Cpath%20d%3D'M44.0%209.0Q41.7%2014.9%2046.8%2017.6Q49.3%2012.5%2044.0%209.0Z'%2F%3E%3Cpath%20d%3D'M44.0%209.0Q37.6%208.7%2036.7%2014.3Q42.3%2015.1%2044.0%209.0Z'%2F%3E%3Cpath%20d%3D'M44.0%209.0Q42.3%202.9%2036.7%203.7Q37.6%209.3%2044.0%209.0Z'%2F%3E%3Cpath%20d%3D'M44.0%209.0Q49.3%205.5%2046.8%200.4Q41.7%203.1%2044.0%209.0Z'%2F%3E%3Cpath%20d%3D'M76.0%2087.0Q71.0%2083.0%2067.0%2087.0Q71.0%2091.0%2076.0%2087.0Z'%2F%3E%3Cpath%20d%3D'M76.0%2087.0Q78.3%2081.1%2073.2%2078.4Q70.7%2083.5%2076.0%2087.0Z'%2F%3E%3Cpath%20d%3D'M76.0%2087.0Q82.4%2087.3%2083.3%2081.7Q77.7%2080.9%2076.0%2087.0Z'%2F%3E%3Cpath%20d%3D'M76.0%2087.0Q77.7%2093.1%2083.3%2092.3Q82.4%2086.7%2076.0%2087.0Z'%2F%3E%3Cpath%20d%3D'M76.0%2087.0Q70.7%2090.5%2073.2%2095.6Q78.3%2092.9%2076.0%2087.0Z'%2F%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D'M78.0%2046.0Q84.1%2048.3%2087.8%2044.0Q82.7%2041.5%2078.0%2046.0Z'%2F%3E%3Cpath%20d%3D'M42.0%2050.0Q35.9%2047.7%2032.2%2052.0Q37.3%2054.5%2042.0%2050.0Z'%2F%3E%0A%20%20%20%20%3C%2Fg%3E%0A%20%20%20%20%3Cg%20fill%3D'%23D9B25F'%20fill-opacity%3D'.5'%3E%3Ccircle%20cx%3D'44'%20cy%3D'9'%20r%3D'1.8'%2F%3E%3Ccircle%20cx%3D'76'%20cy%3D'87'%20r%3D'1.8'%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"); }
   #page-home{ background:#FAFAFA; }
-  .home-greenbg{ position:absolute; top:0; left:0; right:0; height:520px; z-index:0; pointer-events:none; background-color:#0E3626; background-image:var(--starpat); background-size:80px 80px; }
+  .home-greenbg{ position:absolute; top:0; left:0; right:0; height:520px; z-index:0; pointer-events:none; background-color:#0E3626; background-image:radial-gradient(120% 60% at 50% -10%, rgba(217,178,95,.20), rgba(217,178,95,0) 55%), linear-gradient(180deg, rgba(0,0,0,0) 45%, rgba(5,25,17,.45)), var(--starpat); background-size:auto, auto, 120px 96px; }
 
   #page-home .scroll-page{
     position:relative; z-index:1; padding:calc(20px + env(safe-area-inset-top, 0px)) 20px 0 20px;
@@ -1088,7 +1086,7 @@
     margin:calc(-20px - env(safe-area-inset-top, 0px)) -20px 12px;
     padding:calc(12px + env(safe-area-inset-top, 0px)) 20px 10px;
     transition:background-color .2s ease, box-shadow .2s ease; }
-  .home-topbar.stuck{ background-color:#0E3626; background-image:var(--starpat); background-size:80px 80px; box-shadow:0 6px 18px rgba(0,0,0,.18); }
+  .home-topbar.stuck{ background-color:#0E3626; background-image:var(--starpat); background-size:120px 96px; box-shadow:0 6px 18px rgba(0,0,0,.18); }
   .ht-brand{ flex:1; min-width:0; font-size:19px; font-weight:800; color:#fff; letter-spacing:-0.02em; opacity:0; transition:opacity .2s ease; }
   .home-topbar.stuck .ht-brand{ opacity:1; }
   .home-sholat{ display:flex; align-items:center; justify-content:center; gap:9px; height:44px; padding:0 22px; min-width:150px; border-radius:999px; border:none; flex-shrink:0;
@@ -1199,7 +1197,7 @@
   .profile-card{
     display:flex; align-items:center; gap:14px;
     padding:18px; border-radius:22px;
-    background-image:var(--starpat), linear-gradient(120deg,#1C5C42 0%,#123f2c 55%,#0E3626 100%); background-size:80px 80px, cover; background-repeat:repeat, no-repeat; color:#fff; margin-bottom:22px; box-shadow:0 12px 26px rgba(14,54,38,0.26);
+    background-image:var(--starpat), linear-gradient(120deg,#1C5C42 0%,#123f2c 55%,#0E3626 100%); background-size:120px 96px, cover; background-repeat:repeat, no-repeat; color:#fff; margin-bottom:22px; box-shadow:0 12px 26px rgba(14,54,38,0.26);
   }
   .profile-avatar{
     width:56px; height:56px; border-radius:50%;
@@ -1973,11 +1971,12 @@
     <p class="about-p">Nuqto merupakan sebuah ikhtiar untuk mengubah keresahan tersebut menjadi sesuatu yang bermanfaat—menghubungkan orang dengan tempat, informasi dengan mereka yang membutuhkan, dan semoga dapat menjadi bagian kecil dari kebaikan bagi banyak orang.</p>
 
     <div class="about-dev">
-      <div class="about-dev-avatar">S</div>
-      <div>
-        <div class="about-dev-name">Syakir Pabeta</div>
-        <div class="about-dev-role">Developer &amp; Creator of Nuqto</div>
-      </div>
+      <picture>
+        <source srcset="/developer.webp" type="image/webp">
+        <img class="about-dev-photo" src="/developer.jpg" alt="Syakir Pabeta" width="112" height="112" loading="lazy">
+      </picture>
+      <div class="about-dev-name">Syakir Pabeta</div>
+      <div class="about-dev-role">Developer Nuqto &amp; YallaMart</div>
     </div>
     </div>
   </div>
