@@ -6505,7 +6505,7 @@ async function confirmEmergency(){
   // broadcast push notification anonim ke semua user (termasuk yang app-nya tertutup)
   sb.functions.invoke('emergency-push', { body: { lat: coords[0], lng: coords[1], senderEndpoint, senderFcmToken, alertId: myAlertId } }).catch(() => {});
   closeEmergencyConfirm();
-  showToast('🚨 Laporan terkirim — lokasimu sedang disiarkan live. Biarkan Nuqto terbuka.');
+  showToast(_emgTrackPlugin() ? '🚨 Laporan terkirim — lokasimu disiarkan live, tetap jalan walau Nuqto ditutup.' : '🚨 Laporan terkirim — lokasimu sedang disiarkan live. Biarkan Nuqto terbuka.');
 }
 
 /* ----- sender: siarkan lokasi live lintas-halaman ----- */
@@ -6515,9 +6515,31 @@ let lastPosSent = 0;
 let myLastCoords = null;
 let lastAcceptedCoords = null; // posisi terakhir yang lolos filter (anti-jitter)
 
+/* Lokasi darurat saat app DITUTUP (Android 1.0.4+): foreground service native
+   mengirim GPS ke RPC nq_emg_bg_track pakai token per-laporan. Server balas "stop"
+   saat laporan nonaktif (Saya Sudah Aman) → layanan mati sendiri. App lama: dilewati. */
+function _emgTrackPlugin(){
+  try{ const P = window.Capacitor && window.Capacitor.Plugins; return (isNativeApp() && P && P.EmergencyTrack) ? P.EmergencyTrack : null; }catch(e){ return null; }
+}
+let _emgNativeOn = false;
+async function startNativeEmgTrack(id){
+  const ET = _emgTrackPlugin(); if(!ET || !id) return false;
+  try{
+    const { data: tok, error } = await sb.rpc('nq_issue_emg_token', { p_alert_id: id });
+    if(error || !tok || myAlertId !== id) return false;
+    await ET.start({ token: tok, url: SUPA_URL, apikey: SUPA_KEY });
+    _emgNativeOn = true; return true;
+  }catch(e){ return false; }
+}
+function stopNativeEmgTrack(){
+  const ET = _emgTrackPlugin(); _emgNativeOn = false;
+  if(ET){ try{ ET.stopAll(); }catch(e){} }
+}
+
 function startDangerBroadcast(id){
   showDangerBanner();
   setEmergencyDisabled(true);
+  startNativeEmgTrack(id);
   if(!navigator.geolocation) return;
   if(myWatchId != null) navigator.geolocation.clearWatch(myWatchId);
   lastAcceptedCoords = null;
@@ -6545,6 +6567,7 @@ function startDangerBroadcast(id){
 
 async function iAmSafe(){
   if(myWatchId != null){ navigator.geolocation.clearWatch(myWatchId); myWatchId = null; }
+  stopNativeEmgTrack();
   if(myAlertId){ await sb.from('emergency_alerts').update({ active: false }).eq('id', myAlertId); }
   myAlertId = null; myLastCoords = null; lastAcceptedCoords = null;
   closeHelpMap();
@@ -6560,6 +6583,7 @@ function hideDangerBanner(){ document.getElementById('danger-banner').classList.
 function resetEmergencyState(){
   // pengirim: hentikan penyiaran lokasi + sembunyikan banner "Saya sudah aman"
   if(myWatchId != null){ try{ navigator.geolocation.clearWatch(myWatchId); }catch(e){} myWatchId = null; }
+  stopNativeEmgTrack();
   myAlertId = null; myLastCoords = null;
   hideDangerBanner();
   try{ setEmergencyDisabled(false); }catch(e){}
