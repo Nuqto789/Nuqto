@@ -2547,7 +2547,8 @@
     <div class="emg-modal-title">🚨 ADA YANG DALAM BAHAYA</div>
     <div class="emg-modal-body"><b>Seseorang di dekatmu</b> menandai dirinya dalam bahaya dan meminta bantuan. Buka lokasinya sekarang — identitasnya akan muncul saat kamu sudah dekat.</div>
     <div class="emg-modal-actions col">
-      <button class="emg-btn danger" onclick="openLiveTrack()">Lacak Lokasi (Live)</button>
+      <button class="emg-btn danger" onclick="stopSiren(); openLiveTrack()">Lacak Lokasi (Live)</button>
+      <button class="emg-btn cancel" id="emg-mute" onclick="stopSiren()" style="display:none;">🔇 Matikan sirine</button>
       <button class="emg-btn cancel" onclick="closeEmergencyIncoming()">Tutup</button>
     </div>
   </div>
@@ -6674,7 +6675,28 @@ function showIncomingEmergency(a){
   // Banner "Lokasi Darurat" TIDAK ditampilkan saat kedatangan — baru muncul setelah user klik "Lacak Lokasi".
   if(navigator.vibrate) navigator.vibrate([200,100,200,100,300]);
 }
+/* --- sirine untuk PENERIMA laporan darurat (pelapor tidak berbunyi) ---
+   App terbuka  → diputar di sini (berulang) sampai penerima menekan Lacak / Matikan / Tutup.
+   App tertutup → bunyi lewat saluran notifikasi Android 'nuqto_darurat' (res/raw/sirine.mp3, app v1.0.4+). */
+let _sirenAudio = null, _sirenTimer = null;
+const SIREN_MAX_MS = 2 * 60 * 1000;          // berhenti sendiri setelah 2 menit kalau HP ditinggal
+function playSiren(){
+  try{
+    if(!_sirenAudio){ _sirenAudio = new Audio('/sirine.mp3'); _sirenAudio.loop = true; }
+    _sirenAudio.currentTime = 0;
+    const p = _sirenAudio.play();
+    if(p && p.catch) p.catch(() => {});   // browser bisa menolak tanpa interaksi — popup & getar tetap muncul
+    const m = document.getElementById('emg-mute'); if(m) m.style.display = '';
+    clearTimeout(_sirenTimer); _sirenTimer = setTimeout(stopSiren, SIREN_MAX_MS);
+  }catch(e){}
+}
+function stopSiren(){
+  clearTimeout(_sirenTimer); _sirenTimer = null;
+  try{ if(_sirenAudio){ _sirenAudio.pause(); _sirenAudio.currentTime = 0; } }catch(e){}
+  const m = document.getElementById('emg-mute'); if(m) m.style.display = 'none';
+}
 function closeEmergencyIncoming(){
+  stopSiren();
   if(incomingAlert) addDismissedAlert(incomingAlert.id); // klik "Tutup" → jangan munculkan popup ini lagi
   document.getElementById('emg-incoming').classList.remove('open');
 }
@@ -7091,12 +7113,14 @@ function initEmergencyRealtime(){
       if(currentUser && a.user_id === currentUser.id) return; // jangan tampilkan ke pengirim sendiri
       upsertActiveAlert(a);     // MULTI-KORBAN: tambah titik korban ke peta + hitung banner
       showIncomingEmergency(a); // popup + banner
+      playSiren();              // laporan BARU masuk saat app terbuka → sirine (hanya penerima)
     })
     .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'emergency_alerts' }, payload => {
       const a = payload.new;
       if(!a) return;
       if(currentUser && a.user_id === currentUser.id) return; // update milik sendiri (broadcast) — bukan urusan penerima
       if(a.active === false){
+        if(incomingAlert && incomingAlert.id === a.id) stopSiren(); // korban sudah aman → sirine penerima berhenti
         removeActiveAlert(a.id); // korban ini menandai aman → titiknya hilang, korban lain TETAP
         if(safeNotified.has(a.id)) return; // cegah pemrosesan/notif ganda
         safeNotified.add(a.id);
@@ -7210,9 +7234,26 @@ async function registerNativePush(){
     let perm = await PN.checkPermissions();
     if(perm.receive === 'prompt' || perm.receive === 'prompt-with-rationale'){ perm = await PN.requestPermissions(); }
     if(perm.receive !== 'granted') return false;
+    await ensureSirenChannel();
     await PN.register(); // memicu event 'registration' dengan token FCM
     return true;
   }catch(e){ console.warn('registerNativePush gagal', e); return false; }
+}
+
+// saluran notifikasi khusus darurat bersuara SIRINE. File res/raw/sirine.mp3 baru ada di app v1.0.4
+// (versionCode 5) → saluran hanya dibuat di versi itu ke atas; app lama tetap memakai bunyi notifikasi biasa.
+let _sirenChannelDone = false;
+async function ensureSirenChannel(){
+  if(_sirenChannelDone || !isNativeApp()) return;
+  const P = window.Capacitor.Plugins || {};
+  const LN = P.LocalNotifications, App = P.App;
+  if(!LN || !LN.createChannel || !App || !App.getInfo) return;
+  try{
+    const info = await App.getInfo();
+    if(!(parseInt(info && info.build, 10) >= 5)) return;
+    await LN.createChannel({ id:'nuqto_darurat', name:'Laporan Darurat', description:'Sirine saat ada pengguna yang meminta pertolongan', importance:5, sound:'sirine.mp3', vibration:true, visibility:1, lights:true, lightColor:'#DC2626' });
+    _sirenChannelDone = true;
+  }catch(e){ console.warn('saluran sirine gagal', e); }
 }
 
 // minta izin lokasi di app native (Capacitor Geolocation) — memunculkan dialog izin Android
