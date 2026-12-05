@@ -7092,6 +7092,9 @@ async function checkActiveEmergency(force){
     const since = new Date(Date.now() - 3 * 3600 * 1000).toISOString();
     const { data } = await sb.from('emergency_alerts').select('*').eq('active', true).gte('created_at', since).order('created_at', { ascending: false }).limit(8);
     syncActiveAlerts(data || []); // MULTI-KORBAN: perbarui daftar korban aktif + titik di peta + jumlah banner
+    if(incomingAlert && !(data || []).some(x => x.id === incomingAlert.id)){
+      stopSiren(); document.getElementById('emg-incoming').classList.remove('open'); incomingAlert = null;
+    }
     if(!data || !data.length) return;
     const dismissed = force ? [] : getDismissedAlerts();
     // pengirim buka lagi app: lanjutkan penyiaran lokasi miliknya
@@ -7129,22 +7132,38 @@ function handlePinRealtime(payload){
   if(txt) addNotif(txt);
 }
 
+/* Event INSERT bisa TERTAHAN saat app di latar (WebView Android dijeda) lalu diproses
+   belakangan — saat itu korban mungkin sudah menekan "Saya Aman". Jadi cek ulang ke server:
+   hanya tampilkan kalau MASIH aktif; sirine hanya kalau laporan masih baru (< 3 menit) & app di depan. */
+async function handleIncomingInsert(a){
+  let row = a;
+  try{
+    const { data, error } = await sb.from('emergency_alerts').select('*').eq('id', a.id).maybeSingle();
+    if(!error){ if(!data || !data.active) return; row = data; }
+  }catch(e){}
+  if(getDismissedAlerts().includes(row.id)) return;
+  upsertActiveAlert(row);     // MULTI-KORBAN: tambah titik korban ke peta + hitung banner
+  showIncomingEmergency(row); // popup + banner
+  const ageMs = Date.now() - new Date(row.created_at || Date.now()).getTime();
+  if(ageMs < 3 * 60 * 1000 && document.visibilityState === 'visible') playSiren(); // hanya penerima
+}
+
 function initEmergencyRealtime(){
   sb.channel('emergency-alerts')
     .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'emergency_alerts' }, payload => {
       const a = payload.new;
       if(!a) return;
       if(currentUser && a.user_id === currentUser.id) return; // jangan tampilkan ke pengirim sendiri
-      upsertActiveAlert(a);     // MULTI-KORBAN: tambah titik korban ke peta + hitung banner
-      showIncomingEmergency(a); // popup + banner
-      playSiren();              // laporan BARU masuk saat app terbuka → sirine (hanya penerima)
+      handleIncomingInsert(a);
     })
     .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'emergency_alerts' }, payload => {
       const a = payload.new;
       if(!a) return;
       if(currentUser && a.user_id === currentUser.id) return; // update milik sendiri (broadcast) — bukan urusan penerima
       if(a.active === false){
-        if(incomingAlert && incomingAlert.id === a.id) stopSiren(); // korban sudah aman → sirine penerima berhenti
+        if(incomingAlert && incomingAlert.id === a.id){ // korban sudah aman → sirine & popup penerima ditutup
+          stopSiren(); document.getElementById('emg-incoming').classList.remove('open'); incomingAlert = null;
+        }
         removeActiveAlert(a.id); // korban ini menandai aman → titiknya hilang, korban lain TETAP
         if(safeNotified.has(a.id)) return; // cegah pemrosesan/notif ganda
         safeNotified.add(a.id);
